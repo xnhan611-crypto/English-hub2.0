@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Nhân English Hub 2.0 | Kho Kiến Thức &amp; Khu Trò Chơi Tương Tác</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --primary: #0f4c81;
+      --primary-dark: #082f52;
+      --primary-light: #1d6fb8;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; }
+    .btn-blue { background: linear-gradient(135deg, var(--primary-light), var(--primary)); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.32); }
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 9px; }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-brand span.logo-box {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+    .nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.14); color: #fff; }
+
+    /* ================= LANDING HERO ================= */
+    .landing-hero {
+      background: radial-gradient(circle at top right, #1d4ed8 0%, #0f4c81 48%, #082442 100%);
+      color: #fff;
+      padding: 50px 20px 58px;
+    }
+    .hero-grid {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #bae6fd;
+    }
+    .landing-hero h1 {
+      font-size: clamp(1.95rem, 4vw, 2.95rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    .landing-hero h1 span { color: #fdba74; }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: #e0f2fe;
+      max-width: 610px;
+      margin-bottom: 22px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-cta-group .btn { padding: 13px 22px; font-size: 0.98rem; }
+    .hero-proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .hero-preview-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .preview-mini-item {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .preview-mini-item:last-child { margin-bottom: 0; }
+
+    /* ================= SECTIONS ================= */
+    .section-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 46px 20px;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .section-header .kicker {
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .section-header p { color: var(--muted); font-size: 0.98rem; }
+
+    /* ================= SECTION 1: KNOWLEDGE REPOSITORY ================= */
+    .knowledge-shell {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #cbd5e1;
+    }
+    .hub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 18px;
+    }
+    .track-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .track-tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .track-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .track-tab[data-track="aptis"].active {
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+    .filter-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box, .select-box {
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.92rem;
+      outline: none;
+      background: #fff;
+    }
+    .search-box { min-width: 240px; }
+    .search-box:focus, .select-box:focus { border-color: var(--primary-light); }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .lesson-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .lesson-card:hover { transform: translateY(-3px); border-color: var(--primary-light); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07); }
+    .lesson-card.aptis-lesson { border-color: #ddd6fe; background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%); }
+
+    .u-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .u-badge { background: #eff6ff; color: var(--primary); padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .u-badge.aptis { background: var(--purple-bg); color: var(--purple); }
+    .u-sem-tag { font-size: 0.76rem; font-weight: 700; color: var(--muted); background: #f1f5f9; padding: 3px 9px; border-radius: 999px; }
+    .u-topic { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+    .u-title { font-size: 1.15rem; font-weight: 900; color: var(--text); margin: 3px 0 8px; }
+    .u-grammar { font-size: 0.88rem; color: #1e40af; background: #eff6ff; padding: 7px 11px; border-radius: 10px; font-weight: 700; margin-bottom: 8px; }
+
+    .lesson-preview-list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: #334155;
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .lesson-preview-list li { margin-bottom: 4px; }
+    .lesson-preview-list li:last-child { margin-bottom: 0; }
+
+    .lesson-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* ================= SECTION 2: DEDICATED GAMES ARENA SECTION ================= */
+    .games-section-bg {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-top: 4px solid var(--accent);
+      border-bottom: 4px solid var(--accent);
+    }
+    .games-section-bg .section-header h2 { color: #fff; }
+    .games-section-bg .section-header p { color: #cbd5e1; }
+    .games-section-bg .section-header .kicker { color: #fdba74; }
+
+    .game-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+    .game-track-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .g-tab {
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .g-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Custom Mix Game Builder Banner */
+    .mix-builder-card {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(29, 78, 216, 0.22));
+      border: 1.5px solid rgba(251, 146, 60, 0.55);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
+      gap: 18px;
+    }
+    .game-arena-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .game-arena-card:hover {
+      transform: translateY(-4px);
+      border-color: #fb923c;
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .game-arena-card.hot {
+      border-color: #34d399;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(15, 23, 42, 0.6) 100%);
+    }
+    .g-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .g-unit-pill { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .g-q-pill { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .g-card-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 8px 0 5px; }
+    .g-card-sub { font-size: 0.86rem; color: #cbd5e1; }
+    .g-card-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* ================= VIEWS (PLAY & ADMIN) ================= */
+    .app-view { display: none; }
+    .app-view.active { display: block; }
+
+    .game-shell {
+      max-width: 1280px;
+      margin: 20px auto 46px;
+      padding: 0 20px;
+    }
+    .game-topbar {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .game-workspace {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .game-workspace.solo { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; }
+
+    .q-panel, .teams-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+    .turn-bar {
+      padding: 11px 15px;
+      border-radius: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: #1e3a8a;
+    }
+    .turn-bar.steal { background: #fff7ed; border-color: #fb923c; color: #9a3412; }
+    .turn-bar.done { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+
+    .q-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 15px;
+      padding: 18px 20px;
+      font-size: clamp(1.12rem, 2vw, 1.42rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .blank-slot { display: inline-block; min-width: 86px; border-bottom: 3px dashed var(--accent); color: var(--accent-dark); text-align: center; padding: 0 6px; font-weight: 900; }
+    .err-mark { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 6px; text-decoration: underline wavy #dc2626; }
+
+    .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 14px; }
+    .opt-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .opt-card:hover:not(:disabled) { border-color: var(--primary-light); background: #f0f9ff; transform: translateY(-2px); }
+    .opt-card:disabled { cursor: default; }
+    .opt-key { width: 34px; height: 34px; border-radius: 9px; background: #e2e8f0; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+    .opt-card.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; opacity: 0.8; }
+    .opt-card.wrong .opt-key { background: var(--danger); color: #fff; }
+    .opt-card.correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+    .opt-card.correct .opt-key { background: var(--success); color: #fff; }
+
+    .feedback-box { display: none; padding: 12px 15px; border-radius: 12px; margin-bottom: 12px; font-size: 0.94rem; }
+    .feedback-box.err { display: block; background: var(--danger-bg); border-left: 5px solid var(--danger); color: #7f1d1d; }
+    .feedback-box.ok { display: block; background: var(--success-bg); border: 2px solid #6ee7b7; color: #064e3b; }
+
+    .team-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .team-item.active { border-color: var(--primary-light); background: #eff6ff; }
+    .team-item.steal { border-color: var(--accent); background: #fff7ed; }
+    .team-item.locked { opacity: 0.5; cursor: not-allowed; }
+    .score-tag { background: #0f172a; color: #fff; padding: 3px 9px; border-radius: 8px; font-weight: 900; font-size: 0.88rem; }
+
+    /* ================= MODAL ================= */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 26px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.32);
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .guide-part { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; }
+    .guide-part h4 { color: var(--primary); font-size: 0.96rem; margin-bottom: 6px; }
+    .guide-part ul { padding-left: 18px; font-size: 0.9rem; color: var(--text); }
+    .guide-part li { margin-bottom: 5px; }
+
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 12px; }
+    .admin-table th, .admin-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .admin-table th { background: #f1f5f9; font-weight: 800; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      background: #090d16;
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .game-workspace, .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .opts-grid, .lesson-actions, .g-card-btns { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" id="navHomeBrand">
+        <span class="logo-box">EN 2.0</span>
+        <span>Mr. Nhân English Hub</span>
+      </a>
+      <div class="nav-links">
+        <a href="#top" class="nav-link active" id="navBtnLanding">Trang chủ</a>
+        <a href="#knowledgeSection" class="nav-link" id="navLinkKnowledge">📚 Kho Kiến Thức</a>
+        <a href="#gamesSection" class="nav-link" id="navLinkGames">🎮 Khu Trò Chơi</a>
+        <button class="nav-link" id="navBtnAdmin">🛠️ Quản trị &amp; Điểm</button>
+        <button class="btn btn-primary btn-sm" id="navBtnQuickPlay">🚑 Chơi Nhanh Unit 4</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== VIEW 1: LANDING + KNOWLEDGE SECTION + GAMES SECTION ==================== -->
+  <div id="viewLanding" class="app-view active">
+    <!-- Hero Section -->
+    <header class="landing-hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">🎓 GLOBAL SUCCESS 10 • 11 • 12 &amp; LUYỆN THI APTIS</div>
+          <h1>Học chắc <span>Kiến thức Sách giáo khoa</span> &amp; Bứt phá với <span>Khu Trò Chơi Tương Tác</span></h1>
+          <p class="hero-lead">
+            Hệ thống tách bạch rõ ràng giữa <strong>Kho Kiến Thức Trọng Tâm (34 chuyên đề)</strong> để ôn bài – in phiếu A4 và <strong>Khu Vực Trò Chơi Thi Đua</strong> để luyện phản xạ trên lớp hoặc tự luyện tại nhà.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#knowledgeSection" class="btn btn-blue">📚 Vào Kho Kiến Thức</a>
+            <a href="#gamesSection" class="btn btn-primary">🎮 Vào Khu Trò Chơi</a>
+          </div>
+          <div class="hero-proof-strip">
+            <span>✅ Đủ 30 Unit Lớp 10–11–12</span>
+            <span>✅ 4 Chuyên đề Aptis chuẩn đề thi</span>
+            <span>✅ Tách riêng Lý thuyết &amp; Trò chơi</span>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div style="font-size:0.83rem;font-weight:800;color:#bae6fd;text-transform:uppercase;margin-bottom:12px;">
+            🧭 Điều hướng nhanh theo khối lớp
+          </div>
+          <div class="preview-mini-item">
+            <div>
+              <div style="font-weight:800;font-size:0.96rem;">🎓 Tiếng Anh 10 (Global Success)</div>
+              <div style="font-size:0.81rem;color:#cbd5e1;">Unit 1–10 • Trọng tâm 4 phần &amp; phiếu ôn HK1–HK2</div>
+            </div>
+            <button class="btn btn-outline btn-sm" data-jump-knowledge="10">Học Lớp 10</button>
+          </div>
+          <div class="preview-mini-item">
+            <div>
+              <div style="font-weight:800;font-size:0.96rem;">📘 Tiếng Anh 11 (Global Success)</div>
+              <div style="font-size:0.81rem;color:#cbd5e1;">Unit 1–10 • Modals, Gerunds, Participles, Cleft Sentences</div>
+            </div>
+            <button class="btn btn-outline btn-sm" data-jump-knowledge="11">Học Lớp 11</button>
+          </div>
+          <div class="preview-mini-item">
+            <div>
+              <div style="font-weight:800;font-size:0.96rem;">📗 Tiếng Anh 12 (Global Success)</div>
+              <div style="font-size:0.81rem;color:#cbd5e1;">Unit 1–10 • Ôn thi THPT: Articles, Causatives, Phrasal Verbs</div>
+            </div>
+            <button class="btn btn-outline btn-sm" data-jump-knowledge="12">Học Lớp 12</button>
+          </div>
+          <div class="preview-mini-item">
+            <div>
+              <div style="font-weight:800;font-size:0.96rem;">🎯 Luyện Thi Aptis (British Council)</div>
+              <div style="font-size:0.81rem;color:#cbd5e1;">Core Grammar &amp; Vocab • Reading • Listening • W &amp; S</div>
+            </div>
+            <button class="btn btn-purple btn-sm" data-jump-knowledge="aptis">Học Aptis</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 1: KNOWLEDGE REPOSITORY (PURE STUDY MATERIAL) ==================== -->
+    <section class="section-wrap" id="knowledgeSection">
+      <div class="section-header">
+        <div class="kicker">Phần 1 • Hệ thống hóa kiến thức sách giáo khoa</div>
+        <h2>📚 Kho Kiến Thức Trọng Tâm &amp; Phiếu Ôn Tập</h2>
+        <p>Tập trung 100% vào lý thuyết cốt lõi của từng Unit (Phát âm, Từ vựng, Ngữ pháp và Bẫy đề thi). Học sinh có thể xem chi tiết hoặc in phiếu A4 trước khi bước sang khu trò chơi.</p>
+      </div>
+
+      <div class="knowledge-shell">
+        <div class="hub-controls">
+          <div class="track-tabs" id="knowledgeTrackTabs">
+            <button class="track-tab active" data-track="10">🎓 Lớp 10 (10 Units)</button>
+            <button class="track-tab" data-track="11">📘 Lớp 11 (10 Units)</button>
+            <button class="track-tab" data-track="12">📗 Lớp 12 (10 Units)</button>
+            <button class="track-tab" data-track="aptis">🎯 Luyện thi Aptis (4 Phần)</button>
+          </div>
+
+          <div class="filter-right">
+            <select class="select-box" id="semesterFilter">
+              <option value="all">Tất cả học kỳ</option>
+              <option value="HK1">Học kỳ I (Unit 1–5)</option>
+              <option value="HK2">Học kỳ II (Unit 6–10)</option>
+            </select>
+            <input type="text" class="search-box" id="knowledgeSearchInput" placeholder="🔍 Tìm Unit, ngữ pháp, từ vựng..." />
+          </div>
+        </div>
+
+        <div id="knowledgeStatsLine" style="margin-bottom:14px;font-size:0.88rem;font-weight:700;color:var(--muted);"></div>
+        <div class="lessons-grid" id="lessonsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SEPARATE INTERACTIVE GAMES SECTION ==================== -->
+    <section class="games-section-bg" id="gamesSection">
+      <div class="section-wrap">
+        <div class="section-header">
+          <div class="kicker">Phần 2 • Đấu trường luyện tập &amp; Thi đua lớp học</div>
+          <h2>🎮 Khu Vực Trò Chơi Tương Tác</h2>
+          <p>Tách biệt hoàn toàn khỏi phần lý thuyết: chọn bất kỳ trò chơi theo Unit hoặc tạo <strong>Trò chơi Tổng hợp (Review nhiều Unit)</strong> để tổ chức thi đua 6 đội trên lớp hoặc tự luyện cá nhân.</p>
+        </div>
+
+        <!-- Custom Multi-Unit Game Mixer -->
+        <div class="mix-builder-card">
+          <div>
+            <div style="font-weight:900;font-size:1.06rem;color:#fed7aa;margin-bottom:3px;">⚡ Trò Chơi Tổng Hợp Ôn Thi Học Kỳ (Tự động trộn câu hỏi)</div>
+            <div style="font-size:0.88rem;color:#e2e8f0;">Chọn phạm vi ôn tập để hệ thống trộn ngẫu nhiên bộ câu hỏi chẩn đoán lỗi sai cho cả lớp:</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select class="select-box" id="mixScopeSelect" style="color:#0f172a;font-weight:700;">
+              <option value="10-HK1">Tổng ôn Lớp 10 — Học kỳ I (Unit 1–5)</option>
+              <option value="10-HK2">Tổng ôn Lớp 10 — Học kỳ II (Unit 6–10)</option>
+              <option value="11-HK1">Tổng ôn Lớp 11 — Học kỳ I (Unit 1–5)</option>
+              <option value="11-HK2">Tổng ôn Lớp 11 — Học kỳ II (Unit 6–10)</option>
+              <option value="12-ALL">Tổng ôn Lớp 12 — Trọn bộ (Unit 1–10)</option>
+              <option value="aptis-ALL">Tổng ôn Aptis — Toàn bộ 4 kỹ năng</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btnLaunchMixClass">🏫 Thi 6 Đội</button>
+            <button class="btn btn-success btn-sm" id="btnLaunchMixSolo">📱 Tự Luyện</button>
+          </div>
+        </div>
+
+        <!-- Game Filter Tabs -->
+        <div class="game-filter-bar">
+          <div class="game-track-tabs" id="gameTrackTabs">
+            <button class="g-tab active" data-gtrack="all">🌟 Tất cả Game</button>
+            <button class="g-tab" data-gtrack="10">🎓 Game Lớp 10</button>
+            <button class="g-tab" data-gtrack="11">📘 Game Lớp 11</button>
+            <button class="g-tab" data-gtrack="12">📗 Game Lớp 12</button>
+            <button class="g-tab" data-gtrack="aptis">🎯 Game Aptis</button>
+          </div>
+          <input type="text" class="search-box" id="gameSearchInput" placeholder="🔍 Tìm tên trò chơi hoặc Unit..." style="min-width:220px;" />
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: GAME ARENA ==================== -->
+  <div id="viewGame" class="app-view">
+    <div class="game-shell">
+      <div class="game-topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-glass btn-sm" id="btnExitGame">← Về Khu Trò Chơi</button>
+          <strong id="gameHeaderTitle" style="font-size:1.02rem;">Unit 4: Chiến Dịch Cứu Trợ</strong>
+          <span id="gameStageTag" style="background:rgba(249,115,22,0.25);border:1px solid #fb923c;color:#fed7aa;padding:3px 10px;border-radius:999px;font-size:0.82rem;font-weight:800;">Câu 1/10</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-glass btn-sm" id="btnGameOpenGuide">📖 Mở Kiến Thức Bài Này</button>
+          <button class="btn btn-glass btn-sm" id="btnGameSound">🔊 Âm thanh</button>
+        </div>
+      </div>
+
+      <!-- Pre-game Setup Card -->
+      <div id="gameSetupBox" class="q-panel" style="max-width:760px;margin:0 auto 20px;">
+        <h2 id="setupTitle" style="color:var(--primary);margin-bottom:6px;">Chuẩn bị vào bài</h2>
+        <p id="setupSub" style="color:var(--muted);font-size:0.94rem;margin-bottom:16px;"></p>
+
+        <div id="soloFormFields" style="display:none;grid-template-columns:1fr 180px;gap:10px;margin-bottom:16px;">
+          <input type="text" class="search-box" id="playerNameInput" placeholder="Nhập Họ và tên học sinh..." style="min-width:0;" />
+          <input type="text" class="search-box" id="playerClassInput" placeholder="Lớp (vd: 10A1)" style="min-width:0;" />
+        </div>
+
+        <div id="classFormFields" style="display:none;margin-bottom:16px;">
+          <div style="font-weight:800;font-size:0.9rem;color:var(--primary);margin-bottom:8px;">Tên 6 đội thi đua (có thể chỉnh sửa):</div>
+          <div id="sixTeamsInputs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnConfirmStart">🚀 Bắt Đầu Trò Chơi</button>
+          <button class="btn btn-outline" id="btnCancelStart">Hủy</button>
+        </div>
+      </div>
+
+      <!-- Active Arena -->
+      <div id="gameArenaBox" class="game-workspace" style="display:none;">
+        <div class="q-panel">
+          <div class="turn-bar" id="turnBar">
+            <span id="turnBarText">🎯 Lượt chính: Đội 1</span>
+            <span id="turnScorePill" style="background:#fff;padding:3px 10px;border-radius:999px;font-size:0.84rem;">+10đ</span>
+          </div>
+
+          <div id="qInstruction" style="font-size:0.92rem;font-weight:700;color:var(--primary-light);margin-bottom:8px;"></div>
+          <div class="q-box" id="qPromptBox"></div>
+          <div class="opts-grid" id="qOptionsGrid"></div>
+
+          <div class="feedback-box" id="qDiagBox"></div>
+          <div class="feedback-box" id="qAnswerBox"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;">
+            <button class="btn btn-outline btn-sm" id="btnRevealAnswer">👁️ Mở đáp án</button>
+            <button class="btn btn-success" id="btnNextQuestion" style="margin-left:auto;display:none;">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <aside class="teams-panel" id="teamsPanel">
+          <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:4px;">🏆 Bảng Điểm 6 Đội</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Khi đội chính sai, bấm vào 1 đội giơ tay nhanh nhất để cướp điểm.</p>
+          <div id="teamsScoreList"></div>
+        </aside>
+      </div>
+
+      <!-- Final Result Card -->
+      <div id="gameResultBox" class="q-panel" style="display:none;max-width:780px;margin:0 auto;text-align:center;">
+        <div style="font-size:2.6rem;margin-bottom:6px;">🎉</div>
+        <h2 id="resHeading" style="color:var(--primary);font-size:1.65rem;margin-bottom:6px;">Hoàn Thành Xuất Sắc!</h2>
+        <p id="resSummaryText" style="color:var(--muted);margin-bottom:18px;"></p>
+        <div id="resDetailsArea" style="text-align:left;margin-bottom:20px;"></div>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnPlayAgain">🔄 Chơi Lại</button>
+          <button class="btn btn-outline" id="btnBackToHubFromRes">🎮 Về Khu Trò Chơi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: ADMIN CMS & SCOREBOARD ==================== -->
+  <div id="viewAdmin" class="app-view">
+    <div class="section-wrap">
+      <div id="adminLockCard" class="q-panel" style="max-width:440px;margin:20px auto;text-align:center;">
+        <div style="font-size:2.2rem;margin-bottom:8px;">🔐</div>
+        <h2 style="color:var(--primary);margin-bottom:6px;">Khu Vực Quản Trị Giáo Viên</h2>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Nhập mã PIN giáo viên để quản lý câu hỏi và bảng điểm học sinh (PIN mặc định: <strong>1234</strong>).</p>
+        <input type="password" class="search-box" id="adminPinInput" placeholder="Nhập mã PIN..." style="width:100%;text-align:center;font-size:1.1rem;margin-bottom:12px;" />
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button class="btn btn-blue" id="btnUnlockAdmin">Mở khóa</button>
+          <button class="btn btn-outline" id="btnCancelAdmin">Quay lại</button>
+        </div>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+          <div>
+            <h2 style="color:var(--primary);">🛠️ Quản Trị Nội Dung &amp; Bảng Điểm Học Sinh</h2>
+            <p style="color:var(--muted);font-size:0.9rem;">Thêm câu hỏi mới cho bất kỳ Unit nào (10–11–12–Aptis) hoặc xuất bảng điểm Excel CSV.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" id="btnExportCsv">📥 Xuất Bảng Điểm CSV</button>
+            <button class="btn btn-outline btn-sm" id="btnResetDefaultData">🔄 Khôi Phục Dữ Liệu Gốc</button>
+            <button class="btn btn-outline btn-sm" id="btnCloseAdmin">← Về Trang Chủ</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start;">
+          <div class="q-panel">
+            <h3 style="color:var(--primary);margin-bottom:12px;">➕ Thêm Câu Hỏi Mới Vào Kho Trò Chơi</h3>
+            <div style="display:grid;gap:10px;">
+              <select class="select-box" id="admUnitSelect"></select>
+              <input type="text" class="search-box" id="admPrompt" placeholder="Câu hỏi (dùng ______ cho chỗ trống)..." style="min-width:0;" />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" class="search-box" id="admOptA" placeholder="Đáp án A" style="min-width:0;" />
+                <input type="text" class="search-box" id="admOptB" placeholder="Đáp án B" style="min-width:0;" />
+                <input type="text" class="search-box" id="admOptC" placeholder="Đáp án C" style="min-width:0;" />
+                <input type="text" class="search-box" id="admOptD" placeholder="Đáp án D" style="min-width:0;" />
+              </div>
+              <select class="select-box" id="admCorrectIdx">
+                <option value="0">Đáp án đúng: A</option>
+                <option value="1">Đáp án đúng: B</option>
+                <option value="2">Đáp án đúng: C</option>
+                <option value="3">Đáp án đúng: D</option>
+              </select>
+              <input type="text" class="search-box" id="admExplain" placeholder="Giải thích ngắn gọn đáp án đúng..." style="min-width:0;" />
+              <button class="btn btn-primary" id="btnAddQuestion">💾 Lưu Câu Hỏi</button>
+            </div>
+          </div>
+
+          <div class="q-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 style="color:var(--primary);">📊 Kết Quả Học Sinh Tự Luyện</h3>
+              <button class="btn btn-outline btn-sm" id="btnClearScores">🗑️ Xóa bảng điểm</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Học sinh</th><th>Lớp</th><th>Chuyên đề</th><th>Điểm</th><th>Lần 1</th><th>Thời gian</th></tr>
+                </thead>
+                <tbody id="scoresTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: STUDY GUIDE (4 PARTS) ==================== -->
+  <div class="modal-bg" id="guideModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+        <div>
+          <span id="gmBadge" class="u-badge">Lớp 10 • Unit 4</span>
+          <h2 id="gmTitle" style="margin-top:6px;color:var(--text);">Trọng Tâm Cần Nắm</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnCloseGuide">✕ Đóng</button>
+      </div>
+
+      <div class="guide-grid" id="gmGrid"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:14px;">
+        <button class="btn btn-outline btn-sm" id="btnPrintGuide">🖨️ In Phiếu Ôn Tập</button>
+        <button class="btn btn-blue btn-sm" id="btnDownloadGuide">💾 Tải Phiếu (.html)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <strong>Mr. Nhân English Hub 2.0</strong> • Hệ thống Kiến thức &amp; Trò chơi Tương tác Tiếng Anh 10–11–12 &amp; Luyện thi Aptis.
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DEFAULT_CURRICULUM = [{"id": "g10-u1", "track": "10", "sem": "HK1", "unit": "Unit 1", "topic": "Family Life", "title": "Gia đình & Chia sẻ việc nhà", "gameTitle": "🏠 Biệt Đội Việc Nhà (Unit 1)", "grammar": "Present Simple vs. Present Continuous", "guide": {"pronunciation": ["Phụ âm ghép /br/, /kr/, /tr/: breadwinner /ˈbredwɪnə(r)/, breakfast, crash /kræʃ/, create, tree /triː/, truthfully.", "Mẹo nhận diện: đọc liền mạch hai phụ âm đầu, không chèn âm /ə/ ở giữa."], "vocab": ["breadwinner (n): trụ cột gia đình (người đi làm kiếm tiền nuôi gia đình)", "homemaker (n): người nội trợ", "take responsibility (for) = duty: chịu trách nhiệm", "household chores / tasks: công việc nhà", "do the heavy lifting: làm việc nặng nhọc", "family bonds / values: sự gắn kết / giá trị gia đình"], "grammarNotes": ["Present Simple (Hiện tại đơn): S + V(s/es) — diễn tả thói quen, lịch trình cố định (every day, usually, often).", "Present Continuous (Hiện tại tiếp diễn): S + am/is/are + V-ing — diễn tả hành động đang diễn ra lúc nói (now, at the moment) hoặc sự việc tạm thời khác thường lệ (today, this week)."], "traps": ["Không chia tiếp diễn với động từ chỉ trạng thái (Stative verbs): know, love, like, hate, want, need, believe, understand.", "Cụm cố định hay thi: 'take responsibility' (không dùng 'make responsibility'), 'do the laundry / washing-up' (dùng 'do', không dùng 'make')."]}, "questions": [{"prompt": "Sharing housework helps young people learn to take ______.", "options": ["duty", "behaviour", "responsibility", "hobby"], "correctIdx": 2, "wrongTips": ["'duty' đồng nghĩa nhưng cụm cố định trong SGK Unit 1 là 'take responsibility'.", "Sai nghĩa ('hành vi').", "", "Sai nghĩa ('sở thích')."], "explain": "Cụm từ cố định (collocation) Unit 1: <strong>take responsibility</strong> (chịu trách nhiệm)."}, {"prompt": "We’re ______ in a beautiful holiday home at the moment.", "options": ["stay", "staying", "stayed", "stays"], "correctIdx": 1, "wrongTips": ["Sau 'are' phải chia V-ing.", "", "Sai thì quá khứ.", "Không dùng V-s sau 'are'."], "explain": "Dấu hiệu <strong>at the moment</strong> → chia Hiện tại tiếp diễn: <strong>are staying</strong>."}, {"prompt": "My mother usually ______ dinner, but today my father ______ it.", "options": ["cooks / is cooking", "is cooking / cooks", "cooks / cooks", "cooked / is cooking"], "correctIdx": 0, "wrongTips": ["", "Đảo ngược dấu hiệu 'usually' (thói quen) và 'today' (tạm thời).", "Vế sau có 'today' chỉ hành động tạm thời → cần chia tiếp diễn.", "Vế đầu là thói quen hiện tại."], "explain": "<strong>usually</strong> → Hiện tại đơn (<em>cooks</em>); <strong>today</strong> (tạm thời) → Hiện tại tiếp diễn (<em>is cooking</em>)."}, {"prompt": "In many families, both parents work to support the family, so they share the ______.", "options": ["household chores", "heavy lifting", "family routines", "gratitude"], "correctIdx": 0, "wrongTips": ["", "Chỉ việc nặng nhọc nói riêng.", "Nếp sinh hoạt gia đình.", "Lòng biết ơn (từ vựng Unit 4)."], "explain": "<strong>household chores</strong>: công việc nhà nói chung."}]}, {"id": "g10-u2", "track": "10", "sem": "HK1", "unit": "Unit 2", "topic": "Humans and the Environment", "title": "Sống xanh & Bảo vệ môi trường", "gameTitle": "🌱 Hành Tinh Xanh (Unit 2)", "grammar": "Will vs. Be going to & Passive Voice", "guide": {"pronunciation": ["Phụ âm ghép /kl/, /pl/, /gr/, /pr/: clean /kliːn/, club, planet /ˈplænɪt/, green /ɡriːn/, protect /prəˈtekt/."], "vocab": ["carbon footprint (n): dấu chân carbon (lượng khí thải CO2)", "eco-friendly (adj): thân thiện với môi trường", "cut down on (phr.v): cắt giảm", "electrical appliances (n): thiết bị điện gia dụng", "endanger biodiversity (v): đe dọa đa dạng sinh học", "organic food / raw materials: thực phẩm hữu cơ / nguyên liệu thô"], "grammarNotes": ["Will + V-inf: quyết định tức thì ngay lúc nói, lời hứa, dự đoán không có căn cứ rõ ràng (I think, probably).", "Be going to + V-inf: kế hoạch đã dự định trước, dự đoán có bằng chứng nhìn thấy rõ.", "Câu bị động (Passive Voice): S + be + V3/V-ed (+ by O). Trạng từ chỉ thời gian đặt cuối câu (sau by O)."], "traps": ["Chủ ngữ là vật (the old house, plastic waste) thường chia BỊ ĐỘNG.", "Trong câu bị động, trạng từ chỉ thể cách đứng trước V3/V-ed, còn nơi chốn đứng trước 'by O', thời gian đứng cuối cùng."]}, "questions": [{"prompt": "This old house ______ by the storm last month. (Trích đề gốc)", "options": ["destroyed", "is destroyed", "was destroyed", "was destroying"], "correctIdx": 2, "wrongTips": ["Ngôi nhà không tự phá hủy được → cần bị động.", "Có 'last month' phải chia quá khứ.", "", "Sai cấu trúc bị động."], "explain": "Bị động ở Quá khứ đơn (<strong>last month</strong>) với chủ ngữ số ít: <strong>was destroyed</strong>."}, {"prompt": "Many people are keen to ______ their carbon footprint to protect the environment. (Trích đề gốc)", "options": ["increase", "reduce", "destroy", "pollute"], "correctIdx": 1, "wrongTips": ["'increase' là trái nghĩa (tăng lên).", "", "Phá hủy (ngược nghĩa).", "Gây ô nhiễm (ngược nghĩa)."], "explain": "<strong>reduce carbon footprint</strong> (= lower/lessen): giảm lượng khí thải carbon."}, {"prompt": "Look at those dark clouds! It ______ rain soon.", "options": ["will", "is going to", "is", "was going to"], "correctIdx": 1, "wrongTips": ["Có bằng chứng nhìn thấy rõ ('dark clouds') → dùng 'be going to'.", "", "Thiếu 'going to'.", "Sai thì quá khứ."], "explain": "Dự đoán có căn cứ rõ ràng ở hiện tại → <strong>is going to</strong>."}, {"prompt": "We should ______ on plastic use by bringing reusable bags to the market.", "options": ["cut down", "turn off", "pick up", "give up"], "correctIdx": 0, "wrongTips": ["", "Tắt thiết bị điện.", "Nhặt lên / đón ai.", "Từ bỏ hoàn toàn."], "explain": "Cụm động từ: <strong>cut down on sth</strong> (cắt giảm việc sử dụng cái gì)."}]}, {"id": "g10-u3", "track": "10", "sem": "HK1", "unit": "Unit 3", "topic": "Music", "title": "Âm nhạc & Các cuộc thi tài năng", "gameTitle": "🎵 Đấu Trường Âm Nhạc (Unit 3)", "grammar": "Compound Sentences & To-infinitives / Bare infinitives", "guide": {"pronunciation": ["Trọng âm từ 2 âm tiết: Danh từ & Tính từ thường nhấn âm 1 ('singer, 'famous, 'concert); Động từ thường nhấn âm 2 (per'form, re'lax, re'lease)."], "vocab": ["contestant (n) = competitor: thí sinh dự thi", "audience (n): khán giả (trong rạp/khán phòng)  ≠  spectator: khán giả xem thể thao", "judge (n): giám khảo", "perform (v) = play: biểu diễn", "release a single / album: phát hành đĩa đơn / album", "musical instruments: nhạc cụ"], "grammarNotes": ["Câu ghép (Compound sentences) nối bằng liên từ FANBOYS: For, And, Nor, But, Or, Yet, So (có dấu phẩy trước liên từ).", "Động từ theo sau bởi To-V: decide, plan, want, hope, expect, promise, agree.", "Động từ theo sau bởi V nguyên mẫu không to (Bare infinitive): make / let + O + V-inf; động từ chỉ giác quan (hear, see, watch) + O + V-inf."], "traps": ["Chủ động: 'make + O + V-inf' (Music makes me feel happy), nhưng BỊ ĐỘNG phải có 'to': 'be made + to-V'."]}, "questions": [{"prompt": "In this round, the ______ compete for the vote of the coaches and the audience. (Trích đề gốc)", "options": ["contestants", "examiners", "admirers", "spectators"], "correctIdx": 0, "wrongTips": ["", "'examiners' là giám khảo chấm thi.", "'admirers' là người hâm mộ.", "'spectators' là khán giả xem sự kiện thể thao ngoài trời."], "explain": "<strong>contestants</strong> (= competitors): các thí sinh."}, {"prompt": "It’s quite common for little kids ______ about their emotions before they go to sleep. (Trích đề gốc)", "options": ["talk", "talking", "to talk", "talked"], "correctIdx": 2, "wrongTips": ["Thiếu 'to' trong cấu trúc 'It is + adj + for sb + to-V'.", "Sai dạng V-ing.", "", "Sai thì quá khứ."], "explain": "Cấu trúc: <strong>It is + adj + (for sb) + to-V</strong> → <strong>to talk</strong>."}, {"prompt": "His parents didn’t let him ______ to the live concert alone.", "options": ["to go", "going", "go", "went"], "correctIdx": 2, "wrongTips": ["Sau 'let + O' dùng V nguyên mẫu không 'to'.", "Không dùng V-ing sau 'let'.", "", "Không chia quá khứ."], "explain": "<strong>let + O + V-inf</strong>: cho phép ai làm gì."}, {"prompt": "Choose the word that differs from the other three in the position of primary stress:", "options": ["singer", "famous", "perform", "concert"], "correctIdx": 2, "wrongTips": ["'singer' nhấn âm 1.", "'famous' nhấn âm 1.", "", "'concert' nhấn âm 1."], "explain": "<strong>perform</strong> /pəˈfɔːm/ là động từ 2 âm tiết nhấn âm 2; các từ còn lại nhấn âm 1."}]}, {"id": "g10-u4", "track": "10", "sem": "HK1", "unit": "Unit 4", "topic": "For a Better Community", "title": "Vì một cộng đồng tốt đẹp hơn", "gameTitle": "🚑 Chiến Dịch Cứu Trợ Khẩn Cấp (Unit 4)", "grammar": "Past Simple & Past Continuous (when / while)", "featured": true, "guide": {"pronunciation": ["Trọng âm từ 2–3 âm tiết: 'gratitude, 'orphanage, 'handicapped, 'generous nhấn âm 1; volun'teer nhấn âm 3; a'mazing, de'velop, suc'cessful nhấn âm 2."], "vocab": ["volunteer (n/v): tình nguyện viên / làm tình nguyện", "orphanage (n): trại trẻ mồ côi", "donate (v) → donation (n): quyên góp / khoản quyên góp", "gratitude (n): lòng biết ơn", "generous (adj): hào phóng, rộng lượng", "remote / disadvantaged areas: vùng sâu vùng xa / vùng khó khăn"], "grammarNotes": ["Hành động đang diễn ra (nền) bị hành động khác cắt ngang: S + was/were + V-ing + when + S + V2/V-ed.", "Hai hành động kéo dài diễn ra song song cùng lúc: While + S + was/were + V-ing, S + was/were + V-ing.", "Tính từ đuôi -ed (cảm xúc của người: excited, disappointed) vs. đuôi -ing (tính chất sự vật: exciting, amazing)."], "traps": ["Đại từ bất định 'Everyone / Someone' luôn chia động từ số ít (was).", "Cụm chủ ngữ dài 'all members from my family' chia theo danh từ chính 'members' (số nhiều → were).", "Động từ bất quy tắc hay bẫy: break → broke, go → went, hit → hit (không có 'breaked' hay 'hitted')."]}, "questions": [{"prompt": "We were packing relief supplies ______ the heavy rain started.", "options": ["while", "when", "during", "because"], "correctIdx": 1, "wrongTips": ["'while' ưu tiên đi với hành động kéo dài (Past Continuous).", "", "'during' là giới từ, không đứng trước mệnh đề có S + V.", "Sai nghĩa nguyên nhân – kết quả."], "explain": "Dùng <strong>when</strong> trước hành động ngắn cắt ngang (<em>started</em>)."}, {"prompt": "______ the volunteers were cleaning the street, the kids were planting trees.", "options": ["During", "Until", "After", "While"], "correctIdx": 3, "wrongTips": ["'During' là giới từ.", "Sai nghĩa thời gian.", "Sai trình tự nối tiếp.", ""], "explain": "Hai hành động kéo dài diễn ra song song cùng lúc → dùng <strong>While</strong>."}, {"prompt": "She ______ in her room when there was a knock at the door. (Trích đề gốc)", "options": ["lounged", "was lounging", "were lounging", "is lounging"], "correctIdx": 1, "wrongTips": ["Cần hành động nền đang diễn ra.", "", "Chủ ngữ 'She' số ít dùng 'was', không dùng 'were'.", "Lệch thì quá khứ."], "explain": "Chủ ngữ số ít <strong>She</strong> + hành động nền → <strong>was lounging</strong> (bỏ <em>e</em> thêm <em>-ing</em>)."}, {"prompt": "While we ______ old clothes, we met our former teacher.", "options": ["donated", "was donating", "were donating", "are donating"], "correctIdx": 2, "wrongTips": ["Sau 'While' cần chia tiếp diễn.", "'we' là số nhiều phải dùng 'were'.", "", "Lệch thì với 'met'."], "explain": "Hành động nền sau <strong>While</strong> với chủ ngữ <em>we</em> → <strong>were donating</strong>."}, {"prompt": "Last summer, a monkey suddenly ______ into the tent while all members from my family ______ there. (Trích đề gốc)", "options": ["climbed / was sleeping", "was climbing / slept", "climbed / were sleeping", "climbed / slept"], "correctIdx": 2, "wrongTips": ["Danh từ chính là 'all members' (số nhiều → 'were'), đừng chia theo 'my family'.", "Đảo ngược hai thì.", "", "Thiếu tiếp diễn sau 'while'."], "explain": "<strong>suddenly</strong> → <em>climbed</em>; <strong>all members</strong> (số nhiều) → <em>were sleeping</em>."}, {"prompt": "The volunteers ______ food when the truck ______ down.", "options": ["delivered / was breaking", "were delivering / breaked", "was delivering / broke", "were delivering / broke"], "correctIdx": 3, "wrongTips": ["Ngược thì.", "Quá khứ của 'break' là 'broke', không phải 'breaked'.", "'volunteers' số nhiều phải dùng 'were'.", ""], "explain": "<em>The volunteers</em> (số nhiều) → <strong>were delivering</strong>; quá khứ của <em>break</em> → <strong>broke</strong>."}, {"prompt": "While Lan ______ poor children, Nam ______ lunch.", "options": ["was teaching / was preparing", "taught / was preparing", "was teaching / prepared", "were teaching / were preparing"], "correctIdx": 0, "wrongTips": ["", "Cần tiếp diễn sau 'While'.", "Hai việc diễn ra song song cùng lúc.", "'Lan' và 'Nam' là chủ ngữ số ít."], "explain": "Hai hành động kéo dài diễn ra song song → cả hai chia <strong>was + V-ing</strong>."}, {"prompt": "Everyone in our club ______ books when the lights ______ out.", "options": ["were sorting / went", "was sorting / went", "was sorting / were going", "sorted / went"], "correctIdx": 1, "wrongTips": ["'Everyone' luôn chia động từ số ít.", "", "Mất điện là sự cố ngắn xen vào.", "Thiếu hành động nền."], "explain": "<strong>Everyone</strong> chia số ít (<em>was sorting</em>); mất điện xen vào (<em>went</em>)."}, {"prompt": "Sửa lỗi: While we <span class='err-mark'>collected</span> rubbish on the beach, we found a wallet.", "options": ["collected → were collecting", "While → When", "found → were finding", "collected → was collecting"], "correctIdx": 0, "wrongTips": ["", "Chưa sửa động từ sau 'While'.", "Ngược vai trò hành động.", "'we' phải dùng 'were'."], "explain": "Hành động nền sau <strong>While</strong> với <em>we</em> → <strong>were collecting</strong>."}, {"prompt": "Sửa lỗi: The volunteers were handing out food when the storm suddenly <span class='err-mark'>was hitting</span> the village.", "options": ["was hitting → hitted", "were handing → handed", "was hitting → hit", "when → while"], "correctIdx": 2, "wrongTips": ["Không có 'hitted', quá khứ của 'hit' là 'hit'.", "Giữ nguyên hành động nền.", "", "Có 'suddenly' dùng 'when' + Quá khứ đơn."], "explain": "Động từ bất quy tắc <strong>hit – hit – hit</strong> → sửa thành <strong>hit</strong>."}]}, {"id": "g10-u5", "track": "10", "sem": "HK1", "unit": "Unit 5", "topic": "Inventions", "title": "Phát minh & Công nghệ hiện đại", "gameTitle": "💡 Phòng Thí Nghiệm Sáng Chế (Unit 5)", "grammar": "Present Perfect & Gerunds / To-infinitives", "guide": {"pronunciation": ["Trọng âm danh từ 3 âm tiết: 'internet, 'telephone, 'processor, 'battery nhấn âm 1; in'vention, com'puter, e'motion nhấn âm 2."], "vocab": ["artificial intelligence (AI): trí tuệ nhân tạo", "driverless car (n): xe tự lái / không người lái", "store data / information: lưu trữ dữ liệu", "convenient (adj) → convenience (n): tiện lợi / sự tiện lợi", "hardware / software: phần cứng / phần mềm"], "grammarNotes": ["Present Perfect: S + have/has + V3/V-ed (since, for, just, already, yet, recently).", "Chỉ công dụng của phát minh: S + be + used for + V-ing  =  S + be + used to + V-inf."], "traps": ["Nhầm lẫn giữa 'be used for + V-ing' (được dùng để làm gì) và 'be used to + V-ing' (quen với việc gì)."]}, "questions": [{"prompt": "Smartphones are used for ______ information and communicating with friends.", "options": ["store", "to store", "storing", "stored"], "correctIdx": 2, "wrongTips": ["Sau giới từ 'for' phải dùng V-ing.", "Không dùng 'to-V' ngay sau 'for'.", "", "Sai dạng từ."], "explain": "Cấu trúc chỉ công dụng: <strong>be used for + V-ing</strong>."}, {"prompt": "Artificial intelligence ______ many aspects of human life since its invention.", "options": ["changed", "has changed", "is changing", "changes"], "correctIdx": 1, "wrongTips": ["Có 'since' phải dùng Hiện tại hoàn thành.", "", "Thiếu tính hoàn thành từ quá khứ đến hiện tại.", "Sai thì."], "explain": "Dấu hiệu <strong>since + mốc thời gian</strong> → Hiện tại hoàn thành: <strong>has changed</strong>."}, {"prompt": "Choose the word that differs from the other three in the position of primary stress: (Trích đề gốc)", "options": ["effective", "generous", "practical", "driverless"], "correctIdx": 0, "wrongTips": ["", "'generous' nhấn âm 1.", "'practical' nhấn âm 1.", "'driverless' nhấn âm 1."], "explain": "<strong>effective</strong> /ɪˈfektɪv/ nhấn âm 2; các từ còn lại nhấn âm 1."}]}, {"id": "g10-u6", "track": "10", "sem": "HK2", "unit": "Unit 6", "topic": "Gender Equality", "title": "Bình đẳng giới trong công việc & gia đình", "gameTitle": "⚖️ Bình Đẳng & Cơ Hội (Unit 6)", "grammar": "Passive Voice with Modal Verbs", "guide": {"pronunciation": ["Trọng âm từ 3 âm tiết: 'equal, 'gender, 'medical (âm 1); en'courage, do'mestic, fan'tastic (âm 2)."], "vocab": ["gender equality / discrimination: bình đẳng giới / phân biệt đối xử giới", "domestic violence: bạo lực gia đình", "child marriage: nạn tảo hôn", "surgeon / airline pilot / firefighter: bác sĩ phẫu thuật / phi công / lính cứu hỏa", "treat equally: đối xử bình đẳng"], "grammarNotes": ["Bị động với động từ khuyết thiếu: S + can / could / may / might / must / should / will + be + V3/V-ed (+ by O)."], "traps": ["Quên từ 'be' giữa modal verb và V3/V-ed (sai: 'must eliminated' → đúng: 'must be eliminated')."]}, "questions": [{"prompt": "Gender discrimination must ______ in all workplaces.", "options": ["eliminate", "be eliminated", "eliminated", "be eliminating"], "correctIdx": 1, "wrongTips": ["Phân biệt đối xử không tự xóa bỏ được → bị động.", "", "Thiếu 'be' sau 'must'.", "Sai phân từ."], "explain": "Bị động với động từ khuyết thiếu: <strong>must + be + V3/V-ed</strong>."}, {"prompt": "Both men and women should ______ equal job opportunities.", "options": ["give", "gave", "be given", "giving"], "correctIdx": 2, "wrongTips": ["Cần nghĩa bị động ('được trao cơ hội').", "Sai thì.", "", "Sau 'should' dùng nguyên mẫu."], "explain": "<strong>should be given</strong>: nên được trao cơ hội ngang nhau."}]}, {"id": "g10-u7", "track": "10", "sem": "HK2", "unit": "Unit 7", "topic": "Viet Nam and International Organisations", "title": "Việt Nam và các tổ chức quốc tế", "gameTitle": "🌍 Nhịp Cầu Quốc Tế (Unit 7)", "grammar": "Comparative and Superlative Adjectives", "guide": {"pronunciation": ["Trọng âm từ có hơn 3 âm tiết: từ tận cùng bằng -tion, -ic nhấn âm tiết ngay trước nó (organi'zation, eco'nomic)."], "vocab": ["peacekeeping (n/adj): gìn giữ hòa bình", "poverty reduction: xóa đói giảm nghèo", "economic growth: tăng trưởng kinh tế", "enter foreign markets: thâm nhập thị trường nước ngoài", "promote international cooperation: thúc đẩy hợp tác quốc tế"], "grammarNotes": ["So sánh hơn: adj-er + than (tính từ ngắn) / more + adj + than (tính từ dài).", "So sánh nhất: the + adj-est / the most + adj (+ in/of...)."], "traps": ["Không dùng 'more' trước tính từ ngắn hoặc tính từ bất quy tắc (good → better → the best; bad → worse → the worst)."]}, "questions": [{"prompt": "Viet Nam has become a ______ destination for foreign investors than ever before.", "options": ["more attractive", "most attractive", "attractiver", "as attractive"], "correctIdx": 0, "wrongTips": ["", "Có 'than' dùng so sánh hơn, không dùng so sánh nhất.", "'attractive' là tính từ dài.", "Sai cấu trúc so sánh bằng."], "explain": "Có <strong>than</strong> + tính từ dài <em>attractive</em> → <strong>more attractive</strong>."}, {"prompt": "UNICEF is one of ______ organisations supporting children worldwide.", "options": ["the larger", "the most important", "more important", "most important"], "correctIdx": 1, "wrongTips": ["Thiếu so sánh nhất.", "", "Thiếu 'the' và sai cấp so sánh.", "So sánh nhất phải có 'the'."], "explain": "Cấu trúc <strong>one of + the + so sánh nhất + N số nhiều</strong>."}]}, {"id": "g10-u8", "track": "10", "sem": "HK2", "unit": "Unit 8", "topic": "New Ways to Learn", "title": "Phương pháp học tập hiện đại", "gameTitle": "💻 Lớp Học Số Thông Minh (Unit 8)", "grammar": "Relative Clauses (who, whom, which, that, whose)", "guide": {"pronunciation": ["Trọng âm trong câu (Sentence stress): nhấn mạnh các từ mang thông tin chính (danh từ, động từ chính, tính từ, trạng từ)."], "vocab": ["blended learning: học tập kết hợp (trực tuyến + trực tiếp)", "face-to-face learning: học trực tiếp tại lớp", "digital device: thiết bị kỹ thuật số", "upload / download materials: tải lên / tải xuống tài liệu", "distraction (n): sự xao nhãng"], "grammarNotes": ["who: thay cho người (làm S hoặc O); whom: thay cho người (chỉ làm O).", "which: thay cho vật (S/O); whose + N: chỉ quan hệ sở hữu.", "that: thay cho who/whom/which trong mệnh đề quan hệ xác định (không có dấu phẩy)."], "traps": ["Tuyệt đối KHÔNG dùng 'that' sau dấu phẩy (MĐQH không xác định) hoặc sau giới từ (in which, for whom)."]}, "questions": [{"prompt": "The woman ______ sold me those flowers spent twenty minutes wrapping them. (Trích đề gốc)", "options": ["which", "whose", "who", "whom"], "correctIdx": 2, "wrongTips": ["'which' chỉ vật.", "'whose' phải có danh từ theo sau.", "", "'whom' làm tân ngữ, ở đây cần chủ ngữ trước động từ 'sold'."], "explain": "Thay thế cho danh từ chỉ người (<em>The woman</em>) làm chủ ngữ của <em>sold</em> → <strong>who</strong>."}, {"prompt": "My father, ______ is a dentist, told me not to drink sugary drinks. (Trích đề gốc)", "options": ["who", "which", "that", "whose"], "correctIdx": 0, "wrongTips": ["", "Chỉ vật.", "Không dùng 'that' sau dấu phẩy.", "Thiếu danh từ theo sau."], "explain": "Mệnh đề quan hệ không xác định (có dấu phẩy) chỉ người → dùng <strong>who</strong> (không dùng <em>that</em>)."}]}, {"id": "g10-u9", "track": "10", "sem": "HK2", "unit": "Unit 9", "topic": "Protecting the Environment", "title": "Bảo vệ đa dạng sinh học", "gameTitle": "🌿 Giải Cứu Hệ Sinh Thái (Unit 9)", "grammar": "Reported Speech (Câu tường thuật)", "guide": {"pronunciation": ["Nhịp điệu câu (Rhythm): giữ nhịp đều trên các âm tiết mang trọng âm, đọc lướt từ chức năng."], "vocab": ["deforestation (n): nạn phá rừng", "global warming (n): sự nóng lên toàn cầu", "endangered species (n): các loài có nguy cơ tuyệt chủng", "illegal hunting / poaching: săn bắn trái phép", "ecosystem / habitat loss: hệ sinh thái / mất môi trường sống"], "grammarNotes": ["3 bước chuyển sang câu tường thuật: 1) Đổi đại từ nhân xưng/sở hữu; 2) Lùi 1 bậc thì (Hiện tại đơn → Quá khứ đơn, Hiện tại tiếp diễn → Quá khứ tiếp diễn, will → would, can → could); 3) Đổi trạng từ (now → then, today → that day, tomorrow → the next day).", "Câu hỏi tường thuật Yes/No: S + asked (+ O) + if/whether + S + V (lùi thì, KHÔNG đảo ngữ)."], "traps": ["Trong câu hỏi tường thuật, học sinh hay giữ nguyên trật tự đảo ngữ (sai: 'asked if were you free' → đúng: 'asked if you were free')."]}, "questions": [{"prompt": "I saw Wi Joo this morning and she ______ if you were free tomorrow. (Trích đề gốc)", "options": ["told", "asked", "said", "spoke"], "correctIdx": 1, "wrongTips": ["'told' không đi trực tiếp với 'if'.", "", "'said' không tường thuật câu hỏi Yes/No.", "Sai cấu trúc."], "explain": "Tường thuật câu hỏi Yes/No (có <strong>if</strong>) dùng động từ <strong>asked</strong>."}, {"prompt": "The scientist said that global temperatures ______ rising rapidly.", "options": ["are", "were", "will be", "have been"], "correctIdx": 1, "wrongTips": ["Cần lùi thì sau 'said'.", "", "Chưa lùi 'will' thành 'would'.", "Chưa lùi thì."], "explain": "Động từ tường thuật <strong>said</strong> (quá khứ) → lùi <em>are</em> thành <strong>were</strong>."}]}, {"id": "g10-u10", "track": "10", "sem": "HK2", "unit": "Unit 10", "topic": "Ecotourism", "title": "Du lịch sinh thái bền vững", "gameTitle": "🏕️ Hành Trình Sinh Thái (Unit 10)", "grammar": "Conditional Sentences Type 1 & Type 2", "guide": {"pronunciation": ["Ngữ điệu (Intonation): xuống giọng cuối câu trần thuật và câu hỏi Wh-; lên giọng cuối câu hỏi Yes/No."], "vocab": ["ecotourism (n): du lịch sinh thái", "sustainable (adj): bền vững", "local community / culture: cộng đồng / văn hóa địa phương", "litter (v/n): xả rác bừa bãi", "aware of / impact on: nhận thức về / tác động lên"], "grammarNotes": ["Điều kiện loại 1 (có thật ở hiện tại/tương lai): If + S + V(s/es), S + will/can/may + V-inf.", "Điều kiện loại 2 (không có thật ở hiện tại): If + S + V2/V-ed (be → were), S + would/could + V-inf."], "traps": ["Không bao giờ dùng 'will' hay 'would' bên trong mệnh đề 'If'."]}, "questions": [{"prompt": "If tourists ______ litter on the beach, the marine ecosystem will be damaged.", "options": ["throw", "threw", "will throw", "would throw"], "correctIdx": 0, "wrongTips": ["", "Vế chính dùng 'will be' → điều kiện loại 1.", "Không dùng 'will' trong mệnh đề If.", "Sai loại câu điều kiện."], "explain": "Câu điều kiện loại 1: <strong>If + Hiện tại đơn (throw)</strong>, S + will + V."}, {"prompt": "If I ______ you, I would choose an eco-friendly tour to Cat Tien National Park.", "options": ["am", "was", "were", "had been"], "correctIdx": 2, "wrongTips": ["Điều kiện loại 2 không dùng 'am'.", "Trong văn viết chuẩn ưu tiên 'were' cho mọi ngôi.", "", "Đây là điều kiện loại 2 ở hiện tại."], "explain": "Câu điều kiện loại 2: <strong>If I were you, S + would + V</strong>."}]}, {"id": "g11-u1", "track": "11", "sem": "HK1", "unit": "Unit 1", "topic": "A Long and Healthy Life", "title": "Sống khỏe & Tuổi thọ", "gameTitle": "💪 Sống Khỏe Mỗi Ngày (Lớp 11 - U1)", "grammar": "Past Simple vs. Present Perfect", "guide": {"pronunciation": ["Dạng mạnh và yếu (Strong & weak forms) của trợ động từ: have /hæv/ vs /həv/, has /hæz/ vs /həz/, can /kæn/ vs /kən/."], "vocab": ["longevity (n) = life expectancy / life span: tuổi thọ", "cut out fast food: loại bỏ / ngừng ăn đồ ăn nhanh", "balanced diet / nutrients: chế độ ăn cân bằng / chất dinh dưỡng", "regular exercise / work out: tập thể dục đều đặn", "infectious diseases / antibiotics: bệnh truyền nhiễm / thuốc kháng sinh"], "grammarNotes": ["Past Simple: hành động đã kết thúc rõ thời gian (last year, in 2020, ago).", "Present Perfect: hành động bắt đầu trong quá khứ kéo dài đến hiện tại (since + mốc thời gian / MĐ QKĐ; for + khoảng thời gian; over the past years)."], "traps": ["Cấu trúc kinh điển: 'S + have/has + V3/V-ed + since + S + V2/V-ed' (vế trước 'since' chia HTHT, vế sau 'since' chia QKĐ)."]}, "questions": [{"prompt": "I ______ her since we left school. (Trích đề gốc)", "options": ["didn't meet", "haven't met", "don't meet", "hadn't met"], "correctIdx": 1, "wrongTips": ["Có 'since' phải dùng Hiện tại hoàn thành.", "", "Sai thì.", "Sai mốc thời gian."], "explain": "<strong>S + Hiện tại hoàn thành + since + S + Quá khứ đơn</strong>."}, {"prompt": "Some studies have found that low-carb diets can shorten our ______. (Trích đề gốc)", "options": ["longevity", "social span", "lifestyle", "strength"], "correctIdx": 0, "wrongTips": ["", "Sai cụm từ.", "Chưa sát nghĩa 'life span'.", "Sai nghĩa."], "explain": "<strong>longevity</strong> (= life span): tuổi thọ."}]}, {"id": "g11-u2", "track": "11", "sem": "HK1", "unit": "Unit 2", "topic": "The Generation Gap", "title": "Khoảng cách thế hệ", "gameTitle": "👨‍👩‍👧‍👦 Cầu Nối Thế Hệ (Lớp 11 - U2)", "grammar": "Modal Verbs (must, have to, should, ought to)", "guide": {"pronunciation": ["Dạng rút gọn (Contracted forms): mustn't /ˈmʌsnt/, shouldn't /ˈʃʊdnt/, don't have to."], "vocab": ["generation gap: khoảng cách thế hệ", "extended family / nuclear family: gia đình đa thế hệ / gia đình hạt nhân", "follow in one's footsteps: nối nghiệp / đi theo bước chân của ai", "screen time / social media: thời gian dùng thiết bị điện tử / mạng xã hội", "curious / open-minded: tò mò ham học hỏi / cởi mở"], "grammarNotes": ["must: bắt buộc xuất phát từ người nói; have to: bắt buộc do nội quy, hoàn cảnh bên ngoài.", "mustn't: cấm đoán (không được phép); don't have to: không cần thiết phải làm."], "traps": ["Sau 'will' chỉ dùng được 'have to' (will have to), không bao giờ dùng 'will must' hay 'will should'."]}, "questions": [{"prompt": "Unlike drivers, pedestrians ______ pay a toll when crossing the bridge. (Trích đề gốc)", "options": ["mustn't", "don't have to", "can't", "won't"], "correctIdx": 1, "wrongTips": ["'mustn't' nghĩa là bị cấm, ở đây nghĩa là 'không cần trả phí'.", "", "Sai nghĩa.", "Sai nghĩa."], "explain": "<strong>don't have to</strong>: không bắt buộc / không cần phải làm gì."}, {"prompt": "She will ______ go for regular check-ups after reaching the age of 60. (Trích đề gốc)", "options": ["must", "have to", "should", "ought"], "correctIdx": 1, "wrongTips": ["Không dùng 'will must'.", "", "Không dùng 'will should'.", "Thiếu 'to' và không đứng sau 'will'."], "explain": "Sau trợ động từ <strong>will</strong> chỉ kết hợp được với <strong>have to</strong>."}]}, {"id": "g11-u3", "track": "11", "sem": "HK1", "unit": "Unit 3", "topic": "Cities of the Future", "title": "Đô thị thông minh tương lai", "gameTitle": "🏙️ Thành Phố Tương Lai (Lớp 11 - U3)", "grammar": "Stative Verbs in Continuous Form & Linking Verbs", "guide": {"pronunciation": ["Nối âm phụ âm – nguyên âm (Consonant-to-vowel linking): look_at, live_in, turn_off."], "vocab": ["urbanisation (n) / urban residents: đô thị hóa / cư dân đô thị", "skyscrapers / high-rise buildings: tòa nhà chọc trời", "infrastructure (n): cơ sở hạ tầng", "pedestrian zone / cycle path: khu phố đi bộ / làn đường xe đạp", "smart sensor / sustainable: cảm biến thông minh / bền vững"], "grammarNotes": ["Linking verbs (Động từ nối): look, sound, seem, appear, feel, taste, smell, become + Tính từ (Adjective).", "Một số Stative verbs đổi nghĩa khi chia tiếp diễn: think (đang cân nhắc), have (đang ăn/trải nghiệm), look (đang nhìn)."], "traps": ["Sau động từ nối (look, seem, feel) dùng TÍNH TỪ, không dùng trạng từ đuôi -ly."]}, "questions": [{"prompt": "The new rooftop garden in our smart city looks very ______ and eco-friendly.", "options": ["impressively", "impressive", "impress", "impression"], "correctIdx": 1, "wrongTips": ["Sau động từ nối 'look' dùng tính từ, không dùng trạng từ.", "", "Động từ nguyên mẫu.", "Danh từ."], "explain": "Động từ nối <strong>look + Adjective</strong> → <strong>impressive</strong>."}]}, {"id": "g11-u4", "track": "11", "sem": "HK1", "unit": "Unit 4", "topic": "ASEAN and Viet Nam", "title": "ASEAN và Việt Nam", "gameTitle": "🌏 Hành Trình ASEAN (Lớp 11 - U4)", "grammar": "Gerunds (V-ing) as Subjects and Objects", "guide": {"pronunciation": ["Lược âm (Elision): lược âm /t/ hoặc /d/ đứng giữa hai phụ âm (next_day, last_month, old_man)."], "vocab": ["cultural exchange: giao lưu văn hóa", "leadership skills: kỹ năng lãnh đạo", "accelerate economic growth: thúc đẩy tăng trưởng kinh tế", "promote solidarity / mutual understanding: thúc đẩy đoàn kết / hiểu biết lẫn nhau", "qualified / eye-opening: đủ năng lực / mở mang tầm mắt"], "grammarNotes": ["Danh động từ (V-ing) làm chủ ngữ của câu → động từ chính luôn chia SỐ ÍT.", "V-ing làm tân ngữ sau: enjoy, avoid, mind, suggest, practise, involve, be keen on, look forward to, succeed in."], "traps": ["Cụm 'look forward to + V-ing', 'be used to + V-ing', 'contribute to + V-ing' đều dùng V-ing vì 'to' là giới từ."]}, "questions": [{"prompt": "______ in ASEAN youth volunteer programmes helps students broaden their horizons.", "options": ["Participate", "Participating", "Participated", "To participating"], "correctIdx": 1, "wrongTips": ["Động từ nguyên mẫu không làm chủ ngữ.", "", "Sai dạng từ.", "Sai ngữ pháp."], "explain": "Danh động từ <strong>Participating</strong> làm chủ ngữ (động từ chính <em>helps</em> chia số ít)."}]}, {"id": "g11-u5", "track": "11", "sem": "HK1", "unit": "Unit 5", "topic": "Global Warming", "title": "Nóng lên toàn cầu", "gameTitle": "🌡️ Giải Nhiệt Trái Đất (Lớp 11 - U5)", "grammar": "Present Participle (V-ing) & Past Participle (V3/V-ed) Clauses", "guide": {"pronunciation": ["Nhịp điệu và trọng âm câu trong diễn thuyết về môi trường."], "vocab": ["greenhouse gas emissions: khí thải nhà kính", "fossil fuels (coal, oil, gas): nhiên liệu hóa thạch", "deforestation / methane / soot: nạn phá rừng / khí mê-tan / muội than", "heat-trapping gases: các khí giữ nhiệt", "consequences / severe impact: hậu quả / tác động nghiêm trọng"], "grammarNotes": ["Mệnh đề phân từ hiện tại (V-ing): diễn tả hành động mang nghĩa CHỦ ĐỘNG hoặc nguyên nhân/kết quả.", "Mệnh đề phân từ quá khứ (V3/V-ed): diễn tả hành động mang nghĩa BỊ ĐỘNG."], "traps": ["Luôn đối chiếu với chủ ngữ đứng ngay sau dấu phẩy để xác định chủ động (V-ing) hay bị động (V3/V-ed)."]}, "questions": [{"prompt": "______ in large quantities, carbon dioxide traps heat in the atmosphere.", "options": ["Releasing", "Released", "To release", "Release"], "correctIdx": 1, "wrongTips": ["Khí CO2 'bị thải ra' (nghĩa bị động).", "", "Sai nghĩa mục đích.", "Sai cấu trúc."], "explain": "Chủ ngữ <em>carbon dioxide</em> mang nghĩa bị động → dùng Past Participle <strong>Released</strong>."}]}, {"id": "g11-u6", "track": "11", "sem": "HK2", "unit": "Unit 6", "topic": "Preserving Our Heritage", "title": "Bảo tồn di sản văn hóa", "gameTitle": "🏛️ Bảo Vệ Di Sản (Lớp 11 - U6)", "grammar": "To-infinitive Clauses (Rút gọn MĐQH với số thứ tự)", "guide": {"pronunciation": ["Ngữ điệu xuống giọng trong câu trần thuật và câu mệnh lệnh."], "vocab": ["intangible cultural heritage: di sản văn hóa phi vật thể", "Imperial City of Hue / Hue Royal Court Music: Hoàng thành Huế / Nhã nhạc cung đình Huế", "preserve legacy / folk singing: bảo tồn di sản / dân ca", "restore / monument / landscape: trùng tu / di tích / danh lam thắng cảnh"], "grammarNotes": ["Rút gọn mệnh đề quan hệ bằng 'to-V' (chủ động) hoặc 'to be + V3/V-ed' (bị động) sau: the first, the second, the last, the only, hoặc so sánh nhất."], "traps": ["Quên chia bị động 'to be + V3' khi danh từ đứng trước chịu tác động (vd: the first heritage to be recognised)."]}, "questions": [{"prompt": "Hue Royal Court Music was the first Vietnamese intangible heritage ______ by UNESCO.", "options": ["recognising", "to recognise", "to be recognised", "recognised"], "correctIdx": 2, "wrongTips": ["Di sản 'được công nhận' (bị động).", "Thiếu dạng bị động.", "", "Sau 'the first' dùng cụm 'to-infinitive' bị động."], "explain": "Sau <strong>the first</strong> mang nghĩa bị động → <strong>to be recognised</strong>."}]}, {"id": "g11-u7", "track": "11", "sem": "HK2", "unit": "Unit 7", "topic": "Education Options for School-Leavers", "title": "Định hướng sau tốt nghiệp THPT", "gameTitle": "🎓 Ngã Rẽ Tương Lai (Lớp 11 - U7)", "grammar": "Perfect Gerunds (having + V3) & Perfect Participles", "guide": {"pronunciation": ["Ngữ điệu lên – xuống trong câu hỏi lựa chọn (or): University ↗ or vocational school ↘?"], "vocab": ["school-leaver (n): học sinh vừa tốt nghiệp THPT", "vocational education / training: giáo dục / đào tạo nghề", "higher education / bachelor's degree: giáo dục đại học / bằng cử nhân", "apprenticeship (n): quá trình học nghề, thực tập", "qualification / mechanic: bằng cấp chuyên môn / thợ cơ khí"], "grammarNotes": ["Perfect Participle (Having + V3/V-ed): nhấn mạnh hành động xảy ra XONG TRƯỚC hành động ở mệnh đề chính.", "Perfect Gerund (having + V3/V-ed): dùng sau deny, admit, regret, apologise for để nhấn mạnh việc đã xảy ra trong quá khứ."], "traps": ["Phân biệt 'V-ing' (xảy ra đồng thời/liền kề) và 'Having + V3' (hoàn tất trước đó)."]}, "questions": [{"prompt": "______ all the brochures carefully, Nam decided to apply for a vocational school.", "options": ["Having read", "Have read", "Read", "To reading"], "correctIdx": 0, "wrongTips": ["", "Thiếu dạng phân từ.", "Sai dạng.", "Sai ngữ pháp."], "explain": "Đọc xong tài liệu trước rồi mới quyết định → dùng Perfect Participle <strong>Having read</strong>."}]}, {"id": "g11-u8", "track": "11", "sem": "HK2", "unit": "Unit 8", "topic": "Becoming Independent", "title": "Rèn luyện tính tự lập", "gameTitle": "🧭 Tự Lập Vững Vàng (Lớp 11 - U8)", "grammar": "Cleft Sentences (Câu chẻ: It is/was ... that/who ...)", "guide": {"pronunciation": ["Ngữ điệu trong câu hỏi Wh- (xuống giọng) và câu hỏi đuôi (lên giọng khi hỏi thật, xuống giọng khi xác nhận)."], "vocab": ["independent (adj) → independence (n): tự lập / sự tự lập", "time-management skills: kỹ năng quản lý thời gian", "self-motivated / self-reliant: tự tạo động lực / tự lực", "decision-making / budgeting: ra quyết định / lập ngân sách chi tiêu"], "grammarNotes": ["Câu chẻ nhấn mạnh: It is/was + [Thành phần nhấn mạnh] + that/who + V.", "Chia 'is' nếu sự việc ở hiện tại/sự thật; chia 'was' nếu sự việc đã xảy ra trong quá khứ."], "traps": ["Không dùng 'which' trong câu chẻ nhấn mạnh vật/thời gian/nơi chốn — bắt buộc dùng 'that'."]}, "questions": [{"prompt": "It was my father ______ taught me how to manage my pocket money.", "options": ["which", "whom", "who", "whose"], "correctIdx": 2, "wrongTips": ["Không dùng 'which' cho người.", "Đóng vai trò chủ ngữ của 'taught'.", "", "Không chỉ sở hữu."], "explain": "Câu chẻ nhấn mạnh chủ ngữ chỉ người (<em>my father</em>) → dùng <strong>who</strong> (hoặc <em>that</em>)."}]}, {"id": "g11-u9", "track": "11", "sem": "HK2", "unit": "Unit 9", "topic": "Social Issues", "title": "Các vấn đề xã hội học đường", "gameTitle": "🤝 Lên Tiếng Vì Cộng Đồng (Lớp 11 - U9)", "grammar": "Linking Words & Phrases (Từ nối tương phản, nguyên nhân, bổ sung)", "guide": {"pronunciation": ["Ngữ điệu thể hiện sự đồng cảm, lo lắng và đưa ra lời khuyên."], "vocab": ["peer pressure: áp lực đồng trang lứa", "cyberbullying / bullying: bắt nạt qua mạng / bắt nạt học đường", "body shaming: miệt thị ngoại hình", "stand up to / raise awareness of: đứng lên chống lại / nâng cao nhận thức về"], "grammarNotes": ["Nguyên nhân: Because / Since / As + Mệnh đề  ↔  Because of / Due to + Cụm N / V-ing.", "Nhượng bộ: Although / Even though + Mệnh đề  ↔  Despite / In spite of + Cụm N / V-ing.", "Bổ sung: Besides / Moreover / In addition + Mệnh đề."], "traps": ["Tuyệt đối không dùng 'Although' trước cụm danh từ hoặc V-ing (sai: 'Although suffering...' → đúng: 'Despite suffering...')."]}, "questions": [{"prompt": "______ suffering from peer pressure, Minh still stayed true to his values.", "options": ["Although", "Because", "Despite", "However"], "correctIdx": 2, "wrongTips": ["Sau 'Although' phải là mệnh đề S+V.", "Sai nghĩa nguyên nhân.", "", "'However' đứng tách biệt bằng dấu chấm/chấm phẩy."], "explain": "Sau chỗ trống là cụm <strong>V-ing</strong> mang nghĩa nhượng bộ → dùng <strong>Despite</strong>."}]}, {"id": "g11-u10", "track": "11", "sem": "HK2", "unit": "Unit 10", "topic": "The Ecosystem", "title": "Hệ sinh thái & Bảo tồn thiên nhiên", "gameTitle": "🌳 Bảo Vệ Hệ Sinh Thái (Lớp 11 - U10)", "grammar": "Compound Nouns (Danh từ ghép)", "guide": {"pronunciation": ["Trọng âm danh từ ghép: thường rơi vào thành phần ĐẦU TIÊN ('rainforest, 'wildlife, 'national park, 'food chain)."], "vocab": ["coral reef (n): rạn san hô", "food chain (n): chuỗi thức ăn", "tropical rainforest (n): rừng mưa nhiệt đới", "natural habitat / native species: môi trường sống tự nhiên / loài bản địa", "biodiversity conservation: bảo tồn đa dạng sinh học"], "grammarNotes": ["Cấu tạo danh từ ghép: N + N (wildlife, rainforest), Adj + N (greenhouse, wetland), V-ing + N (swimming pool)."], "traps": ["Danh từ đứng trước bổ nghĩa giữ nguyên dạng số ít (vd: 'animal species', 'nature reserve')."]}, "questions": [{"prompt": "Destroying tropical ______ threatens thousands of rare plant and animal species.", "options": ["rainforests", "greenhouses", "footsteps", "skyscrapers"], "correctIdx": 0, "wrongTips": ["", "Nhà kính.", "Dấu chân.", "Nhà chọc trời."], "explain": "<strong>tropical rainforests</strong>: rừng mưa nhiệt đới."}]}, {"id": "g12-u1", "track": "12", "sem": "HK1", "unit": "Unit 1", "topic": "Life Stories We Admire", "title": "Những câu chuyện cuộc đời đáng ngưỡng mộ", "gameTitle": "🌟 Những Tấm Gương Truyền Cảm Hứng (Lớp 12 - U1)", "grammar": "Past Simple vs. Past Continuous (Nâng cao)", "guide": {"pronunciation": ["Nguyên âm đôi /eɪ/ và /əʊ/: great, hero, devote, soldier, account."], "vocab": ["admire (v) → admiration (n): ngưỡng mộ", "devote / dedicate one's life to + V-ing: cống hiến cả đời cho", "biological parents / adoptive parents: cha mẹ ruột / cha mẹ nuôi", "achievement / resistance war: thành tựu / cuộc kháng chiến"], "grammarNotes": ["Kết hợp Quá khứ đơn và Quá khứ tiếp diễn trong văn kể tiểu sử lịch sử."], "traps": ["Sau 'devote/dedicate sth to' phải dùng V-ing hoặc danh từ (không dùng V nguyên mẫu)."]}, "questions": [{"prompt": "Doctor Dang Thuy Tram devoted her youth to ______ wounded soldiers.", "options": ["treat", "treating", "treated", "treats"], "correctIdx": 1, "wrongTips": ["'to' trong 'devote to' là giới từ.", "", "Sai dạng từ.", "Sai dạng từ."], "explain": "Cấu trúc <strong>devote sth to + V-ing</strong>: cống hiến điều gì cho việc gì."}]}, {"id": "g12-u2", "track": "12", "sem": "HK1", "unit": "Unit 2", "topic": "A Multicultural World", "title": "Thế giới đa văn hóa", "gameTitle": "🌐 Khám Phá Đa Văn Hóa (Lớp 12 - U2)", "grammar": "Articles (a, an, the, zero article)", "guide": {"pronunciation": ["Nguyên âm đôi /ɔɪ/, /aɪ/, /aʊ/: enjoy, identity, crowd, around."], "vocab": ["cultural diversity / identity: đa dạng văn hóa / bản sắc văn hóa", "culture shock: sốc văn hóa", "cuisine / speciality: ẩm thực / đặc sản", "globalisation / integrate: toàn cầu hóa / hội nhập"], "grammarNotes": ["Dùng 'the': trước danh từ đã xác định, nhạc cụ (play the guitar), so sánh nhất, tên quốc gia số nhiều (the USA, the UK, the Philippines).", "Zero article (không mạo từ): trước tên môn thể thao, bữa ăn (breakfast), ngôn ngữ, tên đường/quốc gia số ít."], "traps": ["Danh từ trừu tượng (memory, education, history) khi đi kèm cụm giới từ xác định phía sau ('the memory of the day...', 'the history of China') phải dùng 'The'."]}, "questions": [{"prompt": "______ memory of the day I met the president is very special to me. (Trích đề gốc)", "options": ["A", "An", "The", "Ø (không điền)"], "correctIdx": 2, "wrongTips": ["Danh từ 'memory' đã xác định rõ phía sau.", "Sai mạo từ.", "", "Cần mạo từ xác định."], "explain": "Danh từ <em>memory</em> đã xác định bởi cụm <em>of the day I met the president</em> → dùng <strong>The</strong>."}]}, {"id": "g12-u3", "track": "12", "sem": "HK1", "unit": "Unit 3", "topic": "Green Living", "title": "Lối sống xanh bền vững", "gameTitle": "♻️ Thử Thách Sống Xanh (Lớp 12 - U3)", "grammar": "Verbs with Prepositions & Relative Clauses referring to a whole sentence", "guide": {"pronunciation": ["Nguyên âm đôi /ɪə/, /eə/, /ʊə/: clear, atmosphere, air, tour."], "vocab": ["single-use plastic: đồ nhựa dùng một lần", "decompose / biodegradable: phân hủy / có thể phân hủy sinh học", "landfill / compost: bãi chôn lấp rác / phân hữu cơ", "rinse out / sort waste: súc rửa sạch / phân loại rác"], "grammarNotes": ["Dùng ', which' (có dấu phẩy phía trước) để thay thế cho cả mệnh đề đứng trước.", "Động từ đi với giới từ: care about, rely on, apologise for, prepare for, participate in, refer to."], "traps": ["Không bao giờ dùng ', that' để thay cho cả mệnh đề phía trước — bắt buộc dùng ', which'."]}, "questions": [{"prompt": "Many students bring reusable bottles to school, ______ helps reduce plastic waste.", "options": ["that", "which", "who", "what"], "correctIdx": 1, "wrongTips": ["Không dùng 'that' sau dấu phẩy.", "", "Chỉ người.", "Không làm đại từ quan hệ nối mệnh đề."], "explain": "Dùng <strong>, which</strong> để thay thế cho toàn bộ mệnh đề đứng trước."}]}, {"id": "g12-u4", "track": "12", "sem": "HK1", "unit": "Unit 4", "topic": "Urbanisation", "title": "Đô thị hóa và phát triển", "gameTitle": "🚇 Đô Thị Hiện Đại (Lớp 12 - U4)", "grammar": "Present Perfect (Nâng cao) & Double Comparatives", "guide": {"pronunciation": ["Nguyên âm không nhấn (Schwa /ə/) trong các từ đa âm tiết: urbanisation, affordable."], "vocab": ["rapid urbanisation: đô thị hóa nhanh chóng", "affordable housing: nhà ở giá phải chăng", "traffic congestion / rush hour: ùn tắc giao thông / giờ cao điểm", "public transport / unemployment: giao thông công cộng / nạn thất nghiệp"], "grammarNotes": ["So sánh kép (Càng... càng...): The + so sánh hơn + S + V, the + so sánh hơn + S + V.", "Cấu trúc kinh nghiệm: This is the first/second time + S + have/has + V3/V-ed."], "traps": ["Trong so sánh kép, bắt buộc có mạo từ 'The' ở đầu CẢ HAI vế câu."]}, "questions": [{"prompt": "The more crowded the city becomes, ______ the traffic congestion gets.", "options": ["the worse", "worse", "the worst", "more bad"], "correctIdx": 0, "wrongTips": ["", "Thiếu 'the' ở vế thứ hai.", "Dùng so sánh hơn, không dùng so sánh nhất.", "So sánh hơn của 'bad' là 'worse'."], "explain": "So sánh kép: <strong>The + so sánh hơn ..., the + so sánh hơn (the worse) ...</strong>"}]}, {"id": "g12-u5", "track": "12", "sem": "HK1", "unit": "Unit 5", "topic": "The World of Work", "title": "Thế giới việc làm & Tuyển dụng", "gameTitle": "💼 Chinh Phục Nhà Tuyển Dụng (Lớp 12 - U5)", "grammar": "Simple, Compound, and Complex Sentences", "guide": {"pronunciation": ["Nhấn mạnh trợ động từ (Stressing auxiliary verbs) để khẳng định hoặc tương phản."], "vocab": ["applicant / candidate: ứng viên xin việc", "vacancy (n): vị trí công việc còn trống", "nine-to-five job / shift work: việc hành chính / làm theo ca", "on-the-job training / bonus: đào tạo tại chỗ / tiền thưởng"], "grammarNotes": ["Phân biệt câu đơn, câu ghép (FANBOYS) và câu phức (although, because, unless, as soon as, so that)."], "traps": ["'Unless' = 'If ... not' (trừ khi), nên mệnh đề theo sau 'Unless' luôn chia ở dạng khẳng định."]}, "questions": [{"prompt": "You will not be invited for an interview ______ you submit your CV before Friday.", "options": ["if", "unless", "because", "although"], "correctIdx": 1, "wrongTips": ["Sai nghĩa điều kiện phủ định.", "", "Sai nghĩa.", "Sai nghĩa."], "explain": "<strong>unless</strong> (= if ... not): trừ khi bạn nộp CV trước thứ Sáu."}]}, {"id": "g12-u6", "track": "12", "sem": "HK2", "unit": "Unit 6", "topic": "Artificial Intelligence", "title": "Trí tuệ nhân tạo (AI)", "gameTitle": "🤖 Đấu Trường AI (Lớp 12 - U6)", "grammar": "Active and Passive Causatives (Thể nhờ bảo)", "guide": {"pronunciation": ["Đồng hóa âm (Assimilation): ten_boys (/m/), good_girl (/g/)."], "vocab": ["virtual assistant: trợ lý ảo", "facial recognition / voice recognition: nhận diện khuôn mặt / giọng nói", "hands-on experience: trải nghiệm thực tế", "automate / human-like: tự động hóa / giống con người"], "grammarNotes": ["Thể nhờ bảo chủ động: have + O (người) + V-inf  |  get + O (người) + to-V.", "Thể nhờ bảo bị động: have / get + O (vật) + V3/V-ed."], "traps": ["Nhìn tân ngữ ngay sau 'have/get': nếu là VẬT thì luôn chia V3/V-ed!"]}, "questions": [{"prompt": "We are going to have our school website ______ by an IT specialist.", "options": ["upgrade", "upgrading", "upgraded", "to upgrade"], "correctIdx": 2, "wrongTips": ["'our school website' là vật → dùng bị động.", "Sai dạng.", "", "Sai dạng."], "explain": "Thể nhờ bảo bị động: <strong>have + O (vật) + V3/V-ed (upgraded)</strong>."}]}, {"id": "g12-u7", "track": "12", "sem": "HK2", "unit": "Unit 7", "topic": "The World of Mass Media", "title": "Truyền thông đại chúng", "gameTitle": "📺 Sóng Truyền Thông (Lớp 12 - U7)", "grammar": "Adverbial Clauses of Manner and Result", "guide": {"pronunciation": ["Nối phụ âm với phụ âm giống nhau (Linking identical consonants): social_media, big_game."], "vocab": ["mass media / digital media: truyền thông đại chúng / truyền thông số", "fake news / fact-check: tin giả / kiểm chứng thông tin", "credible source / bias: nguồn đáng tin cậy / thiên kiến", "commercial / viewer: quảng cáo truyền hình / khán giả"], "grammarNotes": ["Mệnh đề kết quả: so + adj/adv + that  |  such + (a/an) + adj + N + that.", "Mệnh đề cách thức: as if / as though + S + V2/V-ed (were) (như thể là)."], "traps": ["Phân biệt 'so ... that' (đi với tính/trạng từ) và 'such ... that' (đi với cụm danh từ)."]}, "questions": [{"prompt": "The news spread ______ quickly on social media that everyone knew about it within minutes.", "options": ["such", "so", "too", "very"], "correctIdx": 1, "wrongTips": ["'such' đi với cụm danh từ.", "", "Cấu trúc 'too ... to', không đi với 'that'.", "Không đi với 'that'."], "explain": "Cấu trúc chỉ kết quả với trạng từ: <strong>so + adv (quickly) + that</strong>."}]}, {"id": "g12-u8", "track": "12", "sem": "HK2", "unit": "Unit 8", "topic": "Wildlife Conservation", "title": "Bảo tồn động vật hoang dã", "gameTitle": "🐢 Bảo Vệ Hoang Dã (Lớp 12 - U8)", "grammar": "Adverbial Clauses of Condition and Comparison", "guide": {"pronunciation": ["Đồng hóa âm trong lời nói tự nhiên."], "vocab": ["poaching / illegal trade: săn bắn trộm / buôn bán trái phép", "critically endangered / vulnerable: cực kỳ nguy cấp / dễ bị tổn thương", "captivity / release into the wild: nuôi nhốt / thả về tự nhiên", "spawning ground / coral bleaching: bãi đẻ trứng / tẩy trắng san hô"], "grammarNotes": ["Mệnh đề điều kiện mở rộng: provided (that), as long as (miễn là), in case (phòng khi), unless (trừ khi).", "Mệnh đề so sánh: as + adj/adv + as; more/less ... than."], "traps": ["'in case' (phòng khi) mang nghĩa phòng ngừa, không thay thế cho 'if' (nếu)."]}, "questions": [{"prompt": "Rare sea turtles will survive ______ strict laws against poaching are enforced.", "options": ["as long as", "in case", "unless", "even though"], "correctIdx": 0, "wrongTips": ["", "Sai nghĩa ('phòng khi').", "Sai nghĩa ('trừ khi').", "Sai nghĩa tương phản."], "explain": "<strong>as long as</strong> (= provided that): miễn là luật nghiêm được thực thi."}]}, {"id": "g12-u9", "track": "12", "sem": "HK2", "unit": "Unit 9", "topic": "Career Paths", "title": "Con đường nghề nghiệp", "gameTitle": "🚀 Định Vị Nghề Nghiệp (Lớp 12 - U9)", "grammar": "Three-word Phrasal Verbs", "guide": {"pronunciation": ["Trọng âm trong cụm động từ 3 thành phần: nhấn mạnh vào tiểu từ ở giữa (keep 'up with, put 'up with)."], "vocab": ["keep up with: theo kịp, bắt kịp", "live up to: đáp ứng được kỳ vọng", "look down on  ≠  look up to: coi thường  ≠  kính trọng", "put up with: chịu đựng", "get on with / get through to: hòa hợp với / liên lạc được với"], "grammarNotes": ["Cụm động từ 3 thành phần (Verb + Adverb + Preposition) luôn đi liền nhau và có tân ngữ đứng sau cùng."], "traps": ["Không tách tân ngữ vào giữa cụm động từ 3 từ."]}, "questions": [{"prompt": "Employees must constantly learn new skills to ______ rapid technological changes.", "options": ["keep up with", "look down on", "put up with", "cut down on"], "correctIdx": 0, "wrongTips": ["", "Coi thường.", "Chịu đựng.", "Cắt giảm."], "explain": "<strong>keep up with</strong>: theo kịp sự thay đổi."}]}, {"id": "g12-u10", "track": "12", "sem": "HK2", "unit": "Unit 10", "topic": "Lifelong Learning", "title": "Học tập suốt đời", "gameTitle": "📚 Hành Trình Tri Thức (Lớp 12 - U10)", "grammar": "Reported Speech: Orders, Requests, Offers, and Advice", "guide": {"pronunciation": ["Ôn tập tổng hợp ngữ điệu câu hỏi, câu đề nghị và câu cảm thán."], "vocab": ["lifelong learning: học tập suốt đời", "broaden one's knowledge / horizons: mở mang kiến thức / tầm nhìn", "distance learning / night school: học từ xa / lớp học buổi tối", "self-discipline / determination: tính tự giác / sự quyết tâm"], "grammarNotes": ["Tường thuật mệnh lệnh/lời khuyên: tell / ask / advise / encourage / remind / warn + O + (not) to-V.", "Tường thuật lời hứa/đề nghị: promise / offer / agree / refuse + to-V."], "traps": ["Sau 'suggest' dùng 'V-ing' hoặc 'that + S + (should) + V-inf' — KHÔNG dùng 'suggest sb to V'."]}, "questions": [{"prompt": "Our English teacher encouraged us ______ reading books every day.", "options": ["continue", "continuing", "to continue", "continued"], "correctIdx": 2, "wrongTips": ["Thiếu 'to'.", "Sai cấu trúc.", "", "Sai dạng động từ."], "explain": "Cấu trúc: <strong>encourage + O + to-V</strong> (khuyến khích ai làm gì)."}]}, {"id": "aptis-grammar", "track": "aptis", "sem": "ALL", "unit": "Aptis Grammar", "topic": "Core Grammar (25 Qs – 12 mins)", "title": "Ngữ pháp cốt lõi Aptis (Trích đề thi chuẩn)", "gameTitle": "🎯 Đấu Trường Aptis Grammar", "grammar": "Modals of Deduction, Mixed Conditionals, Used to, Passive & Articles", "featured": true, "guide": {"pronunciation": ["Cấu trúc phần Grammar: 25 câu trắc nghiệm 3 lựa chọn (A, B, C) làm trong 12 phút (trung bình ~28 giây/câu)."], "vocab": ["Cụm giới từ hay gặp trong Aptis Grammar: try on (thử quần áo), get rid of (loại bỏ), on the other hand (mặt khác)."], "grammarNotes": ["Suy luận quá khứ chắc chắn không xảy ra: can't have + V3/V-ed (You can't have seen him — he's on holiday).", "Trách móc/hối tiếc quá khứ: shouldn't have + V3/V-ed (You shouldn't have bought that car).", "Câu điều kiện hỗn hợp (Loại 3 – Loại 2): If + S + had V3, S + would + V-inf (now).", "Thói quen quá khứ: used to + V-inf / didn't use to + V-inf."], "traps": ["Mệnh đề thời gian tương lai (when, as soon as, until) chia Hiện tại đơn, KHÔNG dùng 'will' (I'll call you when I get home)."]}, "questions": [{"prompt": "A: 'I’ve just seen Mark.' — B: 'You ______ have seen him. He’s on holiday at the moment.' (Aptis V1)", "options": ["can't", "shouldn't", "needn't", "mustn't"], "correctIdx": 0, "wrongTips": ["", "Mang nghĩa khuyên nhủ ('lẽ ra không nên').", "Nghĩa là 'lẽ ra không cần'.", "Không dùng 'mustn't have V3'."], "explain": "Suy luận phủ định chắc chắn cho việc vừa xảy ra: <strong>can't have + V3/V-ed</strong>."}, {"prompt": "If I hadn’t gone out last night, I ______ be so tired now. (Aptis V1)", "options": ["won't", "wouldn't", "hadn't", "didn't"], "correctIdx": 1, "wrongTips": ["Sai câu điều kiện hỗn hợp.", "", "Sai vế chính.", "Sai cấu trúc."], "explain": "Điều kiện hỗn hợp (giả thiết quá khứ <em>last night</em> → kết quả hiện tại <em>now</em>): <strong>wouldn't + V-inf</strong>."}, {"prompt": "I ______ like mushrooms, but I can’t stop eating them now. (Aptis V1)", "options": ["wouldn't", "didn't use to", "couldn't", "wasn't used to"], "correctIdx": 1, "wrongTips": ["Sai nghĩa.", "", "Sai nghĩa.", "Nếu dùng 'be used to' phải cộng V-ing."], "explain": "Phủ định của <em>used to</em> diễn tả thói quen/sở thích trái ngược trong quá khứ: <strong>didn't use to + V-inf</strong>."}, {"prompt": "The newspaper China Today ______ published for over 60 years. (Aptis V1)", "options": ["is being", "has been", "was being", "had been"], "correctIdx": 1, "wrongTips": ["Sai thì.", "", "Sai thì.", "Không có mốc quá khứ đối chiếu."], "explain": "Dấu hiệu <strong>for over 60 years</strong> + bị động → Hiện tại hoàn thành bị động: <strong>has been published</strong>."}, {"prompt": "You ______ have bought that car. What a waste of money! (Aptis V2)", "options": ["shouldn't", "mustn't", "couldn't", "needn't"], "correctIdx": 0, "wrongTips": ["", "Không dùng 'mustn't have V3'.", "Mang nghĩa 'không thể nào đã mua'.", "Nghĩa là 'không cần thiết phải mua'."], "explain": "Phê bình/tiếc nuối một việc đã làm trong quá khứ: <strong>shouldn't have + V3/V-ed</strong>."}]}, {"id": "aptis-vocab", "track": "aptis", "sem": "ALL", "unit": "Aptis Vocabulary", "topic": "Core Vocabulary (25 Qs – 13 mins)", "title": "Từ vựng & Collocations Aptis (4 dạng bài chuẩn)", "gameTitle": "🧩 Chinh Phục Từ Vựng Aptis", "grammar": "Synonyms, Definitions, Context Fill-in & Word Collocations", "guide": {"pronunciation": ["Cấu trúc 5 nhóm câu hỏi (25 câu – 13 phút): Nối từ đồng nghĩa (2 nhóm), Nối định nghĩa, Điền từ vào câu, và Nối cụm từ kết hợp (Collocations)."], "vocab": ["Đồng nghĩa (V1 & V2): create = make, choose = decide, close = shut, improve = develop, care = look after, practise = train, design = plan, policy = rule, fortune = money, wonder = surprise, opportunity = chance.", "Định nghĩa: oppose = challenge, teach = instruct, accept = approve, get = obtain, pay = compensate; curious (ham học hỏi), artificial (nhân tạo), obscure (mơ hồ), smooth (trơn nhẵn), emotional (giàu cảm xúc).", "Collocations đắt giá: abstract painting, athletics club, congested roads, frantic efforts, household tasks, adverse effect, vacant property, collaborative effort, unanimous agreement, humble origins."], "grammarNotes": ["Mẹo làm bài nối bảng A–K: Mỗi bảng có 5 câu hỏi nhưng tới 10–11 lựa chọn (dư 5 từ nhiễu). Luôn phân loại từ loại (Danh từ / Động từ / Tính từ) trước khi nối."], "traps": ["Bẫy từ gần mặt chữ: 'fortune' trong Aptis V2 nối với 'money' (gia tài); 'wonder' nối với 'surprise' (điều ngạc nhiên)."]}, "questions": [{"prompt": "Aptis Collocation (V1): Which noun most often goes with 'congested ______'?", "options": ["painting", "efforts", "roads", "tasks"], "correctIdx": 2, "wrongTips": ["abstract painting (tranh trừu tượng)", "frantic efforts (nỗ lực điên cuồng)", "", "household tasks (việc nhà)"], "explain": "Collocation chuẩn: <strong>congested roads</strong> (đường xá tắc nghẽn)."}, {"prompt": "Aptis Collocation (V2): Which noun most often goes with 'adverse ______'?", "options": ["origins", "effect", "property", "agreement"], "correctIdx": 1, "wrongTips": ["humble origins (xuất thân khiêm tốn)", "", "vacant property (bất động sản bỏ trống)", "unanimous agreement (sự đồng thuận nhất trí)"], "explain": "Collocation chuẩn: <strong>adverse effect</strong> (tác động bất lợi)."}, {"prompt": "Aptis Definition (V1): 'Not clear and difficult to understand or see' matches which word?", "options": ["artificial", "crucial", "obscure", "peculiar"], "correctIdx": 2, "wrongTips": ["'artificial' = không tự nhiên / nhân tạo.", "'crucial' = thiết yếu, quan trọng.", "", "'peculiar' = kỳ lạ, khác thường."], "explain": "<strong>obscure</strong>: mơ hồ, không rõ ràng, khó hiểu."}, {"prompt": "Aptis Sentence Completion (V1): 'You should cut your ______ regularly, otherwise your hair will get in your eyes.'", "options": ["corridor", "fringe", "hedge", "wardrobe"], "correctIdx": 1, "wrongTips": ["Hành lang.", "", "Hàng rào cây.", "Tủ quần áo."], "explain": "<strong>fringe</strong> (từ Anh-Anh): phần tóc mái trước trán."}]}, {"id": "aptis-reading", "track": "aptis", "sem": "ALL", "unit": "Aptis Reading", "topic": "Reading Comprehension (29 Qs – 35 mins)", "title": "Chiến thuật 4 phần Đọc hiểu Aptis", "gameTitle": "📖 Giải Mã Đọc Hiểu Aptis", "grammar": "Gap-fill, Sentence Ordering, Opinion Matching & Heading Matching", "guide": {"pronunciation": ["Cấu trúc 35 phút (29 câu): Part 1 (Email ngắn 5 chỗ trống), Part 2 & 3 (Sắp xếp 2 đoạn văn 5 câu), Part 4 (Nối ý kiến 4 người A–D), Part 5 (Nối tiêu đề 7 đoạn văn)."], "vocab": ["Từ nối chỉ trình tự (Part 2): First, In exchange, However, As a result, This technique.", "Paraphrasing (Part 4 & 5): tight budget = price is most important; update collection = more books; debatable success = sparked reactions."], "grammarNotes": ["Mẹo Part 2 (Sắp xếp câu): Khoanh tròn các đại từ chỉ định (this, these, such books, their choices) và nối ngược về danh từ ở câu liền trước."], "traps": ["Part 5 (Matching Headings) luôn dư 1 tiêu đề gây nhiễu — đọc kỹ câu đầu và câu cuối mỗi đoạn để nắm ý bao trùm thay vì bắt từ khóa đơn lẻ."]}, "questions": [{"prompt": "Trong bài đọc 'The Kon-Tiki' (Aptis V1), Thor Heyerdahl đóng bè gỗ vượt Thái Bình Dương từ Peru sang Indonesia nhằm mục đích gì?", "options": ["Chứng minh người Peru cổ đại có thể vượt biển sang Indonesia", "Tìm kiếm kho báu trên đảo Phục Sinh", "Thử nghiệm thiết bị vô tuyến hiện đại", "Quay phim tài liệu đoạt giải Oscar"], "correctIdx": 0, "wrongTips": ["", "Đảo Phục Sinh chỉ là bằng chứng tượng đá ông đưa ra.", "Radio chỉ là thiết bị hỗ trợ liên lạc.", "Phim tài liệu là kết quả sau chuyến đi."], "explain": "Mục tiêu cốt lõi của chuyến hải trình Kon-Tiki (1947) là chứng minh giả thuyết nguồn gốc người Indonesia đến từ Peru."}, {"prompt": "Mẹo làm Part 2 Aptis Reading: Khi gặp câu 'In exchange, one of the staff there will give you your numbered key card', câu đứng ngay trước nó thường nói về điều gì?", "options": ["Việc nộp khoản phí hoặc giấy tờ đăng ký tại quầy lễ tân", "Việc mở thử cửa phòng tập thể thao", "Giờ đóng cửa của trung tâm", "Lời chào tạm biệt"], "correctIdx": 0, "wrongTips": ["", "Mở cửa là bước sau khi nhận thẻ.", "Không liên quan.", "Không liên quan."], "explain": "Cụm <strong>In exchange</strong> (đổi lại) liên kết trực tiếp với hành động thanh toán/đăng ký ở câu liền trước."}]}, {"id": "aptis-lws", "track": "aptis", "sem": "ALL", "unit": "Aptis L-W-S", "topic": "Listening (17 Qs), Writing (50m) & Speaking (12m)", "title": "Kỹ năng Nghe – Viết – Nói Aptis chuẩn điểm cao", "gameTitle": "🎙️ Thực Chiến Nghe – Viết – Nói Aptis", "grammar": "Distractor Traps, Formal vs. Informal Register & Picture Comparison", "guide": {"pronunciation": ["Listening (17 câu – nghe 2 lần): Câu 1–13 hội thoại ngắn; Câu 14 nối 4 người nói; Câu 15 Man / Woman / Both; Câu 16–17 suy luận quan điểm."], "vocab": ["Writing Part 4a (50 từ gửi bạn - Informal): Hi [Name], I was so disappointed to hear..., Forget it, I don't think I'll...", "Writing Part 4b (120–150 từ gửi Thư ký CLB - Formal): Dear Club Secretary, I am writing with reference to..., I would appreciate it if..."], "grammarNotes": ["Speaking 4 phần (12 phút): Part 1 (30s/câu), Part 2 (45s tả tranh + 2 Qs), Part 3 (45s so sánh 2 tranh), Part 4 (1 phút chuẩn bị + 2 phút nói 3 câu hỏi)."], "traps": ["Listening luôn đọc thông tin nhiễu trước rồi mới sửa lại bằng 'actually', 'now', 'instead'. Writing Part 4 bắt buộc tách bạch văn phong thân mật và trang trọng."]}, "questions": [{"prompt": "Trong bài nghe thông báo sân bay (Aptis V2): 'Flight 204 scheduled for 10.00 am is delayed and will now leave at 11.30 am.' Đáp án đúng là gì?", "options": ["10.00 am", "11.00 am", "11.30 am", "12.30 pm"], "correctIdx": 2, "wrongTips": ["10.00 am là giờ dự kiến ban đầu (bẫy nhiễu).", "Nghe nhầm số.", "", "Nghe nhầm số."], "explain": "Chú ý cụm <strong>will now leave at 11.30 am</strong> sau từ báo hiệu <em>delayed</em>."}, {"prompt": "Trong Aptis Writing Part 4 (Email 120–150 từ gửi Thư ký CLB), câu mở đầu nào đúng văn phong trang trọng?", "options": ["Hey! I'm super mad that Mr Price cancelled!", "I am writing with reference to your recent email regarding Mr Price's absence.", "Forget it, I won't buy that book ha!", "What's up? Tell me when he comes back."], "correctIdx": 1, "wrongTips": ["Quá suồng sã (dành cho email 50 từ gửi bạn).", "", "Dùng tiếng lóng ('ha!'), mất điểm văn phong.", "Quá thân mật."], "explain": "Email gửi Thư ký CLB yêu cầu văn phong trang trọng (formal), tránh viết tắt và cảm thán suồng sã."}]}];
+
+      const STORAGE_KEY_CURRICULUM = "mrnhan_hub_curriculum_v2";
+      const STORAGE_KEY_SCORES = "mrnhan_hub_scores_v2";
+      const LETTERS = ["A", "B", "C", "D"];
+      const TEAM_COLORS = ["#ef4444", "#f97316", "#eab308", "#10b981", "#3b82f6", "#8b5cf6"];
+
+      let curriculum = loadCurriculum();
+      let scoresList = loadScores();
+      let activeKnowledgeTrack = "10";
+      let activeGameTrack = "all";
+      let currentGuideItem = null;
+
+      let sessionItem = null;
+      let sessionMode = "solo";
+      let qIdx = 0;
+      let phase = "main";
+      let activeTeamIdx = 0;
+      let lockedTeams = new Set();
+      let eliminatedOpts = new Set();
+      let soundOn = true;
+
+      let soloSession = { name: "", className: "", score: 0, firstTry: 0, attempts: 0 };
+      let classTeams = [];
+
+      function loadCurriculum() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CURRICULUM);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+      }
+
+      function saveCurriculum() {
+        localStorage.setItem(STORAGE_KEY_CURRICULUM, JSON.stringify(curriculum));
+      }
+
+      function loadScores() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SCORES);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return [];
+      }
+
+      function saveScores() {
+        localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(scoresList));
+      }
+
+      let audioCtx = null;
+      function beep(freq, dur, type, delay) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + (delay || 0));
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime + (delay || 0));
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (delay || 0) + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + (delay || 0));
+          osc.stop(audioCtx.currentTime + (delay || 0) + dur);
+        } catch (e) {}
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+
+      function switchView(viewId) {
+        ["viewLanding", "viewGame", "viewAdmin"].forEach(function (id) {
+          document.getElementById(id).classList.remove("active");
+        });
+        document.getElementById(viewId).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ===================== RENDER SECTION 1: KNOWLEDGE REPOSITORY ===================== */
+      function renderKnowledgeSection() {
+        const semFilter = document.getElementById("semesterFilter");
+        semFilter.style.display = activeKnowledgeTrack === "aptis" ? "none" : "inline-block";
+
+        const semVal = semFilter.value;
+        const q = document.getElementById("knowledgeSearchInput").value.trim().toLowerCase();
+
+        const items = curriculum.filter(function (it) {
+          if (it.track !== activeKnowledgeTrack) return false;
+          if (activeKnowledgeTrack !== "aptis" && semVal !== "all" && it.sem !== semVal) return false;
+          if (!q) return true;
+          const hay = (
+            it.unit + " " + it.topic + " " + it.title + " " + it.grammar + " " +
+            (it.guide.vocab || []).join(" ") + " " + (it.guide.grammarNotes || []).join(" ")
+          ).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const trackLabel = activeKnowledgeTrack === "aptis"
+          ? "Luyện thi Aptis (4 Kỹ năng)"
+          : "Tiếng Anh " + activeKnowledgeTrack + " — Global Success";
+
+        document.getElementById("knowledgeStatsLine").textContent =
+          "📚 Đang hiển thị " + items.length + " bài học thuộc " + trackLabel + " — Bấm xem trọn bộ 4 phần kiến thức hoặc in phiếu ôn tập.";
+
+        const grid = document.getElementById("lessonsGrid");
+        if (items.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:26px;color:#475569;">Không tìm thấy bài học phù hợp. Hãy thử đổi từ khóa hoặc chọn "Tất cả học kỳ".</div>';
+          return;
+        }
+
+        grid.innerHTML = items.map(function (it) {
+          const isAptis = it.track === "aptis";
+          const cardCls = "lesson-card" + (isAptis ? " aptis-lesson" : "");
+          const badgeCls = isAptis ? "u-badge aptis" : "u-badge";
+          const gradeTxt = isAptis ? "Aptis Module" : "Lớp " + it.track + " • " + it.unit;
+          const semTxt = isAptis ? "Chứng chỉ Quốc tế" : (it.sem === "HK1" ? "Học kỳ I" : "Học kỳ II");
+
+          const vocabPreview = (it.guide.vocab || []).slice(0, 2).map(function (v) {
+            return "<li>• " + esc(v) + "</li>";
+          }).join("");
+          const trapPreview = (it.guide.traps || [])[0]
+            ? "<li>⚠️ <em>" + esc(it.guide.traps[0]) + "</em></li>"
+            : "";
+
+          return (
+            '<article class="' + cardCls + '">' +
+              '<div>' +
+                '<div class="u-top">' +
+                  '<span class="' + badgeCls + '">' + esc(gradeTxt) + '</span>' +
+                  '<span class="u-sem-tag">' + esc(semTxt) + '</span>' +
+                '</div>' +
+                '<div class="u-topic">' + esc(it.topic) + '</div>' +
+                '<h3 class="u-title">' + esc(it.title) + '</h3>' +
+                '<div class="u-grammar">🧩 Ngữ pháp: ' + esc(it.grammar) + '</div>' +
+                '<ul class="lesson-preview-list">' + vocabPreview + trapPreview + '</ul>' +
+              '</div>' +
+              '<div class="lesson-actions">' +
+                '<button class="btn btn-blue btn-sm" data-guide-id="' + esc(it.id) + '">📖 Xem 4 phần trọng tâm</button>' +
+                '<button class="btn btn-outline btn-sm" data-print-id="' + esc(it.id) + '">🖨️ In phiếu A4</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-guide-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openStudyGuide(btn.getAttribute("data-guide-id"));
+          });
+        });
+
+        grid.querySelectorAll("[data-print-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const it = curriculum.find(function (x) { return x.id === btn.getAttribute("data-print-id"); });
+            if (it) printWorksheet(it);
+          });
+        });
+      }
+
+      /* ===================== RENDER SECTION 2: SEPARATE GAMES SECTION ===================== */
+      function renderGamesSection() {
+        const q = document.getElementById("gameSearchInput").value.trim().toLowerCase();
+        const items = curriculum.filter(function (it) {
+          if (activeGameTrack !== "all" && it.track !== activeGameTrack) return false;
+          if (!q) return true;
+          const hay = (it.unit + " " + it.topic + " " + it.title + " " + (it.gameTitle || "")).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const grid = document.getElementById("gamesGrid");
+        if (items.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#cbd5e1;">Không tìm thấy trò chơi phù hợp.</div>';
+          return;
+        }
+
+        grid.innerHTML = items.map(function (it) {
+          const isHot = !!it.featured;
+          const cardCls = "game-arena-card" + (isHot ? " hot" : "");
+          const trackBadge = it.track === "aptis" ? "Aptis • " + it.unit : "Lớp " + it.track + " • " + it.unit;
+          const gName = it.gameTitle || ("🎮 Thử Thách " + it.unit + ": " + it.title);
+
+          return (
+            '<article class="' + cardCls + '">' +
+              '<div>' +
+                '<div class="g-card-top">' +
+                  '<span class="g-unit-pill">' + esc(trackBadge) + '</span>' +
+                  '<span class="g-q-pill">' + it.questions.length + ' câu trắc nghiệm</span>' +
+                '</div>' +
+                '<h3 class="g-card-title">' + esc(gName) + '</h3>' +
+                '<div class="g-card-sub">Chủ đề: ' + esc(it.topic) + ' • ' + esc(it.grammar) + '</div>' +
+              '</div>' +
+              '<div class="g-card-btns">' +
+                '<button class="btn btn-primary btn-sm" data-play-id="' + esc(it.id) + '" data-mode="class">🏫 Dạy 6 Đội</button>' +
+                '<button class="btn btn-success btn-sm" data-play-id="' + esc(it.id) + '" data-mode="solo">📱 Tự Luyện</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-play-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            prepareGame(btn.getAttribute("data-play-id"), btn.getAttribute("data-mode"));
+          });
+        });
+      }
+
+      /* ===================== STUDY GUIDE MODAL & PRINT ===================== */
+      function openStudyGuide(itemId) {
+        const it = curriculum.find(function (x) { return x.id === itemId; });
+        if (!it) return;
+        currentGuideItem = it;
+
+        const gradeTxt = it.track === "aptis" ? "Luyện thi Aptis" : "Tiếng Anh " + it.track + " • " + it.unit;
+        document.getElementById("gmBadge").textContent = gradeTxt + " • " + it.topic;
+        document.getElementById("gmTitle").textContent = "📖 Trọng Tâm Cần Nắm: " + it.title;
+
+        const g = it.guide || { pronunciation: [], vocab: [], grammarNotes: [], traps: [] };
+        function listHtml(arr) {
+          return (arr || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
+        }
+
+        document.getElementById("gmGrid").innerHTML =
+          '<div class="guide-part"><h4>🗣️ 1. Phát âm &amp; Trọng âm</h4><ul>' + listHtml(g.pronunciation) + '</ul></div>' +
+          '<div class="guide-part"><h4>📚 2. Từ vựng cốt lõi &amp; Collocations</h4><ul>' + listHtml(g.vocab) + '</ul></div>' +
+          '<div class="guide-part"><h4>🧩 3. Ngữ pháp trọng tâm</h4><ul>' + listHtml(g.grammarNotes) + '</ul></div>' +
+          '<div class="guide-part" style="border-color:#fca5a5;background:#fef2f2;"><h4 style="color:#b91c1c;">⚠️ 4. Bẫy đề thi dễ mất điểm</h4><ul>' + listHtml(g.traps) + '</ul></div>';
+
+        document.getElementById("guideModal").classList.add("open");
+      }
+
+      function buildWorksheetHtml(it) {
+        const g = it.guide || { pronunciation: [], vocab: [], grammarNotes: [], traps: [] };
+        function li(arr) { return (arr || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
+        return (
+          '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Phiếu Ôn Tập - ' + esc(it.title) + '</title>' +
+          '<style>body{font-family:Arial,sans-serif;max-width:800px;margin:24px auto;line-height:1.6;color:#111}h1{color:#0f4c81;border-bottom:2px solid #0f4c81;padding-bottom:8px}.box{border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin-bottom:12px}h3{margin:0 0 6px;color:#0f4c81}</style></head><body>' +
+          '<h1>PHIẾU TÓM TẮT TRỌNG TÂM: ' + esc(it.unit) + ' — ' + esc(it.topic) + '</h1>' +
+          '<p><strong>Chủ đề:</strong> ' + esc(it.title) + ' | <strong>Ngữ pháp:</strong> ' + esc(it.grammar) + '</p>' +
+          '<div class="box"><h3>1. Phát âm &amp; Trọng âm</h3><ul>' + li(g.pronunciation) + '</ul></div>' +
+          '<div class="box"><h3>2. Từ vựng cốt lõi</h3><ul>' + li(g.vocab) + '</ul></div>' +
+          '<div class="box"><h3>3. Ngữ pháp trọng tâm</h3><ul>' + li(g.grammarNotes) + '</ul></div>' +
+          '<div class="box"><h3>4. Bẫy dễ mất điểm</h3><ul>' + li(g.traps) + '</ul></div>' +
+          '</body></html>'
+        );
+      }
+
+      function printWorksheet(it) {
+        const win = window.open("", "_blank");
+        if (win) {
+          win.document.write(buildWorksheetHtml(it));
+          win.document.close();
+          win.print();
+        }
+      }
+
+      /* ===================== MIXED MULTI-UNIT GAME BUILDER ===================== */
+      function launchMixedGame(scopeKey, mode) {
+        const parts = scopeKey.split("-");
+        const trk = parts[0];
+        const sm = parts[1];
+
+        const matchedUnits = curriculum.filter(function (it) {
+          if (it.track !== trk) return false;
+          if (sm !== "ALL" && it.sem !== sm) return false;
+          return true;
+        });
+
+        let pool = [];
+        matchedUnits.forEach(function (u) {
+          (u.questions || []).forEach(function (q) {
+            pool.push(Object.assign({}, q, { prompt: "[" + u.unit + "] " + q.prompt }));
+          });
+        });
+
+        if (pool.length === 0) {
+          showToast("Chưa có câu hỏi trong phạm vi này!");
+          return;
+        }
+
+        // Shuffle pool and take up to 10 questions
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        const selectedQs = pool.slice(0, 10);
+
+        const labelMap = {
+          "10-HK1": "Tổng ôn Lớp 10 — Học kỳ I (Unit 1–5)",
+          "10-HK2": "Tổng ôn Lớp 10 — Học kỳ II (Unit 6–10)",
+          "11-HK1": "Tổng ôn Lớp 11 — Học kỳ I (Unit 1–5)",
+          "11-HK2": "Tổng ôn Lớp 11 — Học kỳ II (Unit 6–10)",
+          "12-ALL": "Tổng ôn Lớp 12 — Trọn bộ (Unit 1–10)",
+          "aptis-ALL": "Tổng ôn Aptis — Toàn bộ 4 kỹ năng"
+        };
+
+        const customItem = {
+          id: "mix-" + scopeKey,
+          track: trk,
+          unit: "Tổng Hợp",
+          topic: labelMap[scopeKey] || scopeKey,
+          title: labelMap[scopeKey] || scopeKey,
+          grammar: "Trộn ngẫu nhiên " + selectedQs.length + " câu",
+          guide: matchedUnits[0] ? matchedUnits[0].guide : { pronunciation: [], vocab: [], grammarNotes: [], traps: [] },
+          questions: selectedQs
+        };
+
+        openGameWithItem(customItem, mode);
+      }
+
+      /* ===================== GAME ENGINE ===================== */
+      function prepareGame(itemId, mode) {
+        const it = curriculum.find(function (x) { return x.id === itemId; });
+        if (!it || !it.questions || it.questions.length === 0) {
+          showToast("Chuyên đề này chưa có câu hỏi!");
+          return;
+        }
+        openGameWithItem(it, mode);
+      }
+
+      function openGameWithItem(it, mode) {
+        sessionItem = it;
+        sessionMode = mode === "class" ? "class" : "solo";
+
+        switchView("viewGame");
+        document.getElementById("gameHeaderTitle").textContent = (it.gameTitle || (it.unit + ": " + it.title));
+        document.getElementById("gameStageTag").textContent = it.questions.length + " câu hỏi";
+
+        document.getElementById("gameSetupBox").style.display = "block";
+        document.getElementById("gameArenaBox").style.display = "none";
+        document.getElementById("gameResultBox").style.display = "none";
+
+        if (sessionMode === "solo") {
+          document.getElementById("setupTitle").textContent = "📱 Chế Độ Học Sinh Tự Luyện";
+          document.getElementById("setupSub").textContent = "Nhập Họ tên và Lớp để hệ thống lưu kết quả luyện tập của em.";
+          document.getElementById("soloFormFields").style.display = "grid";
+          document.getElementById("classFormFields").style.display = "none";
+        } else {
+          document.getElementById("setupTitle").textContent = "🏫 Chế Độ Dạy Trên Lớp (6 Đội — Luân Phiên & Cướp Điểm)";
+          document.getElementById("setupSub").textContent = "Giáo viên bấm trực tiếp A/B/C/D (hoặc phím 1–4). Nếu đội chính sai, hệ thống mở quyền cướp điểm!";
+          document.getElementById("soloFormFields").style.display = "none";
+          document.getElementById("classFormFields").style.display = "block";
+
+          const box = document.getElementById("sixTeamsInputs");
+          box.innerHTML = "";
+          for (let i = 0; i < 6; i++) {
+            const defName = i === 5 ? "Đội 6 (6 HS)" : "Đội " + (i + 1);
+            box.innerHTML += '<input type="text" class="search-box" id="cTeamInp_' + i + '" value="' + defName + '" style="min-width:0;" />';
+          }
+        }
+      }
+
+      function startGameSession() {
+        qIdx = 0;
+        if (sessionMode === "solo") {
+          const pName = document.getElementById("playerNameInput").value.trim() || "Học sinh tự luyện";
+          const pClass = document.getElementById("playerClassInput").value.trim() || "Tự do";
+          soloSession = { name: pName, className: pClass, score: 0, firstTry: 0, attempts: 0 };
+          document.getElementById("gameArenaBox").classList.add("solo");
+          document.getElementById("teamsPanel").style.display = "none";
+        } else {
+          classTeams = [];
+          for (let i = 0; i < 6; i++) {
+            const val = (document.getElementById("cTeamInp_" + i)?.value || "").trim() || ("Đội " + (i + 1));
+            classTeams.push({ name: val, color: TEAM_COLORS[i], score: 0, wins: 0 });
+          }
+          document.getElementById("gameArenaBox").classList.remove("solo");
+          document.getElementById("teamsPanel").style.display = "block";
+        }
+
+        document.getElementById("gameSetupBox").style.display = "none";
+        document.getElementById("gameArenaBox").style.display = "grid";
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = sessionItem.questions[qIdx];
+        phase = "main";
+        lockedTeams.clear();
+        eliminatedOpts.clear();
+        soloSession.attempts = 0;
+        activeTeamIdx = qIdx % 6;
+
+        document.getElementById("gameStageTag").textContent = "Câu " + (qIdx + 1) + " / " + sessionItem.questions.length;
+        document.getElementById("qInstruction").textContent = "📝 Chọn đáp án đúng nhất:";
+        const formattedPrompt = q.prompt.replace(/______/g, '<span class="blank-slot">______</span>');
+        document.getElementById("qPromptBox").innerHTML = formattedPrompt;
+
+        const diagEl = document.getElementById("qDiagBox");
+        diagEl.className = "feedback-box";
+        diagEl.innerHTML = "";
+
+        const ansEl = document.getElementById("qAnswerBox");
+        ansEl.className = "feedback-box";
+        ansEl.innerHTML = "";
+
+        document.getElementById("btnRevealAnswer").style.display = sessionMode === "class" ? "inline-flex" : "none";
+        document.getElementById("btnNextQuestion").style.display = "none";
+
+        updateTurnBar();
+        renderOptions();
+        renderTeamsSidebar();
+      }
+
+      function updateTurnBar() {
+        const bar = document.getElementById("turnBar");
+        const txt = document.getElementById("turnBarText");
+        const pill = document.getElementById("turnScorePill");
+        bar.className = "turn-bar";
+
+        if (sessionMode === "solo") {
+          if (phase === "resolved") bar.classList.add("done");
+          txt.innerHTML = "🧑‍🎓 " + esc(soloSession.name) + " (" + esc(soloSession.className) + ")";
+          pill.textContent = "Điểm: " + soloSession.score + "đ";
+          return;
+        }
+
+        if (phase === "main") {
+          txt.innerHTML = "🎯 Lượt chính: <strong>" + esc(classTeams[activeTeamIdx].name) + "</strong>";
+          pill.textContent = "Đúng: +10đ";
+        } else if (phase === "steal_pick") {
+          bar.classList.add("steal");
+          txt.innerHTML = "🚨 MỞ CƯỚP ĐIỂM! Bấm chọn 1 đội giơ tay nhanh nhất ở cột phải →";
+          pill.textContent = "Cướp đúng: +10đ | Sai: -5đ";
+        } else if (phase === "steal_answer") {
+          bar.classList.add("steal");
+          txt.innerHTML = "⚡ Đang cướp điểm: <strong>" + esc(classTeams[activeTeamIdx].name) + "</strong>";
+          pill.textContent = "Cướp đúng: +10đ | Sai: -5đ";
+        } else {
+          bar.classList.add("done");
+          txt.innerHTML = "✅ Đã chốt câu " + (qIdx + 1);
+          pill.textContent = "Hoàn tất";
+        }
+      }
+
+      function renderOptions() {
+        const q = sessionItem.questions[qIdx];
+        const grid = document.getElementById("qOptionsGrid");
+        const canClick = sessionMode === "solo" ? phase !== "resolved" : (phase === "main" || phase === "steal_answer");
+
+        grid.innerHTML = q.options.map(function (optText, idx) {
+          let cls = "opt-card";
+          if (eliminatedOpts.has(idx)) cls += " wrong";
+          if (phase === "resolved" && idx === q.correctIdx) cls += " correct";
+          const dis = (!canClick || eliminatedOpts.has(idx) || phase === "resolved") ? "disabled" : "";
+          return (
+            '<button class="' + cls + '" data-opt="' + idx + '" ' + dis + '>' +
+              '<span class="opt-key">' + LETTERS[idx] + '</span>' +
+              '<span>' + esc(optText) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        grid.querySelectorAll(".opt-card").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            onSelectOption(Number(btn.getAttribute("data-opt")));
+          });
+        });
+      }
+
+      function renderTeamsSidebar() {
+        if (sessionMode !== "class") return;
+        const list = document.getElementById("teamsScoreList");
+        list.innerHTML = classTeams.map(function (t, idx) {
+          const isLocked = lockedTeams.has(idx) && phase !== "resolved";
+          const isAct = (phase === "main" || phase === "steal_answer") && activeTeamIdx === idx;
+          let cls = "team-item";
+          if (isLocked) cls += " locked";
+          else if (isAct && phase === "main") cls += " active";
+          else if (isAct && phase === "steal_answer") cls += " steal";
+
+          return (
+            '<div class="' + cls + '" data-tidx="' + idx + '">' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span style="width:11px;height:11px;border-radius:50%;background:' + t.color + ';display:inline-block;"></span>' +
+                '<strong>' + esc(t.name) + '</strong>' +
+              '</div>' +
+              '<span class="score-tag">' + t.score + ' đ</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        list.querySelectorAll(".team-item").forEach(function (row) {
+          row.addEventListener("click", function () {
+            const idx = Number(row.getAttribute("data-tidx"));
+            if (phase === "resolved" || lockedTeams.has(idx)) return;
+            if (phase === "main") {
+              activeTeamIdx = idx;
+              updateTurnBar();
+              renderTeamsSidebar();
+            } else if (phase === "steal_pick" || phase === "steal_answer") {
+              activeTeamIdx = idx;
+              phase = "steal_answer";
+              updateTurnBar();
+              renderTeamsSidebar();
+              renderOptions();
+            }
+          });
+        });
+      }
+
+      function onSelectOption(optIdx) {
+        const q = sessionItem.questions[qIdx];
+        const diagEl = document.getElementById("qDiagBox");
+
+        if (sessionMode === "solo") {
+          if (phase === "resolved") return;
+          soloSession.attempts += 1;
+          if (optIdx === q.correctIdx) {
+            const pts = soloSession.attempts === 1 ? 10 : 5;
+            soloSession.score += pts;
+            if (soloSession.attempts === 1) soloSession.firstTry += 1;
+            beep(660, 0.18, "triangle", 0);
+            resolveCurrentQuestion("🎉 Chính xác! Em nhận +" + pts + " điểm.");
+          } else {
+            beep(210, 0.22, "sawtooth", 0);
+            eliminatedOpts.add(optIdx);
+            const tip = (q.wrongTips && q.wrongTips[optIdx]) ? q.wrongTips[optIdx] : "Chưa chính xác, hãy kiểm tra lại quy tắc ngữ pháp.";
+            diagEl.className = "feedback-box err";
+            diagEl.innerHTML = "❌ <strong>Chưa đúng (" + LETTERS[optIdx] + "):</strong> " + esc(tip) + " <em>Hãy thử chọn lại!</em>";
+            if (4 - eliminatedOpts.size <= 1) {
+              resolveCurrentQuestion("📘 Xem kỹ giải thích bên dưới để ghi nhớ nhé!");
+            } else {
+              renderOptions();
+            }
+          }
+          return;
+        }
+
+        if (phase !== "main" && phase !== "steal_answer") return;
+        const team = classTeams[activeTeamIdx];
+        if (optIdx === q.correctIdx) {
+          team.score += 10;
+          team.wins += 1;
+          beep(660, 0.2, "triangle", 0);
+          resolveCurrentQuestion("🎉 Xuất sắc! <strong>" + esc(team.name) + "</strong> ghi +10 điểm!");
+        } else {
+          beep(210, 0.24, "sawtooth", 0);
+          eliminatedOpts.add(optIdx);
+          lockedTeams.add(activeTeamIdx);
+          let pen = "";
+          if (phase === "steal_answer") {
+            team.score = Math.max(0, team.score - 5);
+            pen = " (Cướp sai: -5đ)";
+          }
+          const tip = (q.wrongTips && q.wrongTips[optIdx]) ? q.wrongTips[optIdx] : "Chưa khớp quy tắc ngữ pháp.";
+          diagEl.className = "feedback-box err";
+          diagEl.innerHTML = "❌ <strong>" + esc(team.name) + " chọn " + LETTERS[optIdx] + pen + ":</strong> " + esc(tip);
+
+          if (4 - eliminatedOpts.size <= 1 || lockedTeams.size >= 6) {
+            resolveCurrentQuestion("📘 Mở đáp án để cả lớp cùng chữa bài!");
+          } else {
+            phase = "steal_pick";
+            updateTurnBar();
+            renderTeamsSidebar();
+            renderOptions();
+          }
+        }
+      }
+
+      function resolveCurrentQuestion(bannerMsg) {
+        const q = sessionItem.questions[qIdx];
+        phase = "resolved";
+        const ansEl = document.getElementById("qAnswerBox");
+        ansEl.className = "feedback-box ok";
+        ansEl.innerHTML =
+          '<div style="margin-bottom:6px;">' + bannerMsg + '</div>' +
+          '<div>✅ <strong>Đáp án đúng (' + LETTERS[q.correctIdx] + '):</strong> ' + esc(q.options[q.correctIdx]) + '</div>' +
+          '<div style="margin-top:4px;">📌 <strong>Giải thích:</strong> ' + q.explain + '</div>';
+
+        document.getElementById("btnRevealAnswer").style.display = "none";
+        const nextBtn = document.getElementById("btnNextQuestion");
+        nextBtn.style.display = "inline-flex";
+        nextBtn.textContent = qIdx < sessionItem.questions.length - 1 ? "Câu tiếp theo →" : "🏁 Hoàn Thành & Xem Kết Quả";
+
+        updateTurnBar();
+        renderOptions();
+        renderTeamsSidebar();
+      }
+
+      function finishSession() {
+        document.getElementById("gameArenaBox").style.display = "none";
+        document.getElementById("gameResultBox").style.display = "block";
+        beep(784, 0.25, "triangle", 0);
+
+        const totalQ = sessionItem.questions.length;
+        if (sessionMode === "solo") {
+          const maxScore = totalQ * 10;
+          document.getElementById("resHeading").textContent = "🎉 Chúc Mừng " + soloSession.name + "!";
+          document.getElementById("resSummaryText").textContent =
+            "Lớp " + soloSession.className + " • Chuyên đề: " + sessionItem.unit + " (" + sessionItem.title + ")";
+          document.getElementById("resDetailsArea").innerHTML =
+            '<div style="background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:16px;text-align:center;">' +
+              '<div style="font-size:1.6rem;font-weight:900;color:#059669;">' + soloSession.score + ' / ' + maxScore + ' điểm</div>' +
+              '<div style="font-weight:700;color:#065f46;margin-top:4px;">Đúng ngay lần đầu: ' + soloSession.firstTry + '/' + totalQ + ' câu</div>' +
+            '</div>';
+
+          scoresList.unshift({
+            name: soloSession.name,
+            className: soloSession.className,
+            topic: sessionItem.unit + " - " + sessionItem.title,
+            score: soloSession.score + "/" + maxScore,
+            firstTry: soloSession.firstTry + "/" + totalQ,
+            time: new Date().toLocaleString("vi-VN")
+          });
+          saveScores();
+        } else {
+          const sorted = classTeams.slice().sort(function (a, b) { return b.score - a.score; });
+          document.getElementById("resHeading").textContent = "🏆 Vinh Danh Đội Vô Địch: " + sorted[0].name + "!";
+          document.getElementById("resSummaryText").textContent = "Tổng kết thi đua 6 đội • " + sessionItem.unit + ": " + sessionItem.title;
+          document.getElementById("resDetailsArea").innerHTML = sorted.map(function (t, i) {
+            return (
+              '<div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e2e8f0;">' +
+                '<strong>#' + (i + 1) + ' ' + esc(t.name) + '</strong>' +
+                '<span>' + t.score + ' điểm (' + t.wins + ' câu thắng)</span>' +
+              '</div>'
+            );
+          }).join("");
+        }
+      }
+
+      /* ===================== ADMIN CMS & SCOREBOARD ===================== */
+      function renderAdminPanel() {
+        const sel = document.getElementById("admUnitSelect");
+        sel.innerHTML = curriculum.map(function (it) {
+          const prefix = it.track === "aptis" ? "Aptis" : "Lớp " + it.track;
+          return '<option value="' + esc(it.id) + '">' + esc(prefix + " • " + it.unit + ": " + it.title) + '</option>';
+        }).join("");
+
+        const tbody = document.getElementById("scoresTableBody");
+        if (scoresList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;">Chưa có lượt học sinh tự luyện nào.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = scoresList.map(function (s) {
+          return (
+            '<tr>' +
+              '<td><strong>' + esc(s.name) + '</strong></td>' +
+              '<td>' + esc(s.className) + '</td>' +
+              '<td>' + esc(s.topic) + '</td>' +
+              '<td><strong>' + esc(s.score) + '</strong></td>' +
+              '<td>' + esc(s.firstTry) + '</td>' +
+              '<td style="font-size:0.8rem;color:#64748b;">' + esc(s.time) + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      /* ===================== EVENTS ===================== */
+      document.getElementById("knowledgeTrackTabs").querySelectorAll(".track-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.getElementById("knowledgeTrackTabs").querySelectorAll(".track-tab").forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          activeKnowledgeTrack = tab.getAttribute("data-track");
+          renderKnowledgeSection();
+        });
+      });
+
+      document.querySelectorAll("[data-jump-knowledge]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeKnowledgeTrack = btn.getAttribute("data-jump-knowledge");
+          document.getElementById("knowledgeTrackTabs").querySelectorAll(".track-tab").forEach(function (t) {
+            t.classList.toggle("active", t.getAttribute("data-track") === activeKnowledgeTrack);
+          });
+          switchView("viewLanding");
+          renderKnowledgeSection();
+          document.getElementById("knowledgeSection").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("semesterFilter").addEventListener("change", renderKnowledgeSection);
+      document.getElementById("knowledgeSearchInput").addEventListener("input", renderKnowledgeSection);
+
+      document.getElementById("gameTrackTabs").querySelectorAll(".g-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.getElementById("gameTrackTabs").querySelectorAll(".g-tab").forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          activeGameTrack = tab.getAttribute("data-gtrack");
+          renderGamesSection();
+        });
+      });
+      document.getElementById("gameSearchInput").addEventListener("input", renderGamesSection);
+
+      document.getElementById("btnLaunchMixClass").addEventListener("click", function () {
+        launchMixedGame(document.getElementById("mixScopeSelect").value, "class");
+      });
+      document.getElementById("btnLaunchMixSolo").addEventListener("click", function () {
+        launchMixedGame(document.getElementById("mixScopeSelect").value, "solo");
+      });
+
+      document.getElementById("navBtnLanding").addEventListener("click", function () { switchView("viewLanding"); });
+      document.getElementById("navHomeBrand").addEventListener("click", function () { switchView("viewLanding"); });
+      document.getElementById("navLinkKnowledge").addEventListener("click", function () { switchView("viewLanding"); });
+      document.getElementById("navLinkGames").addEventListener("click", function () { switchView("viewLanding"); });
+      document.getElementById("navBtnQuickPlay").addEventListener("click", function () { prepareGame("g10-u4", "class"); });
+
+      document.getElementById("btnCloseGuide").addEventListener("click", function () {
+        document.getElementById("guideModal").classList.remove("open");
+      });
+      document.getElementById("guideModal").addEventListener("click", function (e) {
+        if (e.target.id === "guideModal") document.getElementById("guideModal").classList.remove("open");
+      });
+      document.getElementById("btnPrintGuide").addEventListener("click", function () {
+        if (currentGuideItem) printWorksheet(currentGuideItem);
+      });
+      document.getElementById("btnDownloadGuide").addEventListener("click", function () {
+        if (!currentGuideItem) return;
+        const blob = new Blob([buildWorksheetHtml(currentGuideItem)], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "phieu-on-tap-" + currentGuideItem.id + ".html";
+        a.click();
+      });
+
+      document.getElementById("btnExitGame").addEventListener("click", function () {
+        switchView("viewLanding");
+        document.getElementById("gamesSection").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("btnCancelStart").addEventListener("click", function () {
+        switchView("viewLanding");
+        document.getElementById("gamesSection").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("btnConfirmStart").addEventListener("click", startGameSession);
+      document.getElementById("btnGameOpenGuide").addEventListener("click", function () {
+        if (sessionItem) openStudyGuide(sessionItem.id);
+      });
+      document.getElementById("btnGameSound").addEventListener("click", function () {
+        soundOn = !soundOn;
+        this.textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+      });
+      document.getElementById("btnRevealAnswer").addEventListener("click", function () {
+        resolveCurrentQuestion("📘 Giáo viên mở đáp án để cả lớp cùng chữa bài!");
+      });
+      document.getElementById("btnNextQuestion").addEventListener("click", function () {
+        if (qIdx < sessionItem.questions.length - 1) {
+          qIdx += 1;
+          renderQuestion();
+        } else {
+          finishSession();
+        }
+      });
+      document.getElementById("btnPlayAgain").addEventListener("click", function () {
+        openGameWithItem(sessionItem, sessionMode);
+      });
+      document.getElementById("btnBackToHubFromRes").addEventListener("click", function () {
+        switchView("viewLanding");
+        document.getElementById("gamesSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!document.getElementById("viewGame").classList.contains("active")) return;
+        if (document.getElementById("gameArenaBox").style.display === "none") return;
+        const map = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        const k = e.key.toUpperCase();
+        if (k in map && !eliminatedOpts.has(map[k])) {
+          onSelectOption(map[k]);
+        }
+      });
+
+      document.getElementById("navBtnAdmin").addEventListener("click", function () { switchView("viewAdmin"); });
+      document.getElementById("btnCancelAdmin").addEventListener("click", function () { switchView("viewLanding"); });
+      document.getElementById("btnUnlockAdmin").addEventListener("click", function () {
+        if (document.getElementById("adminPinInput").value.trim() === "1234") {
+          document.getElementById("adminLockCard").style.display = "none";
+          document.getElementById("adminDashboard").style.display = "block";
+          renderAdminPanel();
+        } else {
+          showToast("❌ Sai mã PIN! (Mặc định: 1234)");
+        }
+      });
+      document.getElementById("btnCloseAdmin").addEventListener("click", function () { switchView("viewLanding"); });
+
+      document.getElementById("btnAddQuestion").addEventListener("click", function () {
+        const uid = document.getElementById("admUnitSelect").value;
+        const prompt = document.getElementById("admPrompt").value.trim();
+        const opts = [
+          document.getElementById("admOptA").value.trim(),
+          document.getElementById("admOptB").value.trim(),
+          document.getElementById("admOptC").value.trim(),
+          document.getElementById("admOptD").value.trim()
+        ];
+        const cIdx = Number(document.getElementById("admCorrectIdx").value);
+        const explain = document.getElementById("admExplain").value.trim() || "Đáp án chuẩn theo ngữ pháp của bài.";
+
+        if (!prompt || opts.some(function (o) { return !o; })) {
+          showToast("⚠️ Vui lòng nhập đủ câu hỏi và cả 4 đáp án A, B, C, D!");
+          return;
+        }
+        const target = curriculum.find(function (x) { return x.id === uid; });
+        if (target) {
+          target.questions.push({
+            prompt: prompt,
+            options: opts,
+            correctIdx: cIdx,
+            wrongTips: ["", "", "", ""],
+            explain: esc(explain)
+          });
+          saveCurriculum();
+          renderGamesSection();
+          document.getElementById("admPrompt").value = "";
+          document.getElementById("admOptA").value = "";
+          document.getElementById("admOptB").value = "";
+          document.getElementById("admOptC").value = "";
+          document.getElementById("admOptD").value = "";
+          document.getElementById("admExplain").value = "";
+          showToast("✅ Đã thêm câu hỏi mới vào " + target.unit + "!");
+        }
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", function () {
+        if (scoresList.length === 0) {
+          showToast("Chưa có dữ liệu điểm để xuất!");
+          return;
+        }
+        const rows = [["Ho ten", "Lop", "Chuyen de", "Diem", "Dung lan 1", "Thoi gian"]];
+        scoresList.forEach(function (s) {
+          rows.push([s.name, s.className, s.topic, s.score, s.firstTry, s.time]);
+        });
+        const csv = "\uFEFF" + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+        }).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "bang-diem-tieng-anh.csv";
+        a.click();
+      });
+
+      document.getElementById("btnClearScores").addEventListener("click", function () {
+        scoresList = [];
+        saveScores();
+        renderAdminPanel();
+        showToast("🗑️ Đã xóa toàn bộ bảng điểm.");
+      });
+
+      document.getElementById("btnResetDefaultData").addEventListener("click", function () {
+        curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+        saveCurriculum();
+        renderKnowledgeSection();
+        renderGamesSection();
+        renderAdminPanel();
+        showToast("🔄 Đã khôi phục dữ liệu chuẩn 34 chuyên đề!");
+      });
+
+      /* Init both separate sections */
+      renderKnowledgeSection();
+      renderGamesSection();
+    })();
+  </script>
+</body>
+</html>
